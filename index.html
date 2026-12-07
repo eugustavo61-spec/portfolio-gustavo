@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gustavo.dev — Automações para negócios locais</title>
+  <meta name="description" content="Scripts e web apps que eliminam trabalho manual: atendimento no WhatsApp, agenda, relatórios e notas fiscais automáticos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="nav__logo" href="#topo">&gt; gustavo.dev</a>
+      <button class="nav__toggle" aria-expanded="false" aria-label="Abrir menu">[menu]</button>
+      <ul class="nav__links">
+        <li><a href="#produtos">produtos</a></li>
+        <li><a href="#sobre">sobre</a></li>
+        <li><a href="#contato">contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="topo">
+    <canvas id="chuva" aria-hidden="true"></canvas>
+    <div class="container">
+      <p class="prompt">./resolver --dor="trabalho manual"</p>
+      <h1>Automações que fazem o trabalho chato por você.</h1>
+      <p class="sub">Scripts e web apps para negócios locais. Menos tempo digitando, respondendo e conferindo — mais tempo vendendo.</p>
+      <a class="btn" href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener">[ FALAR NO WHATSAPP ]</a>
+      <a class="btn btn--ghost" href="#produtos">ver produtos ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao" id="produtos">
+      <div class="container">
+        <h2>produtos</h2>
+        <p class="prompt">ls ./solucoes</p>
+        <div class="grade">
+          <a class="card" href="site-planilha/">
+            <span class="card__arquivo">site_planilha.js</span>
+            <h3>Site gerenciado por planilha</h3>
+            <p class="card__dor">Cansou de depender de programador pra trocar um preço ou uma foto?</p>
+            <p>Você edita uma planilha e o site atualiza sozinho. Fotos do Instagram entram automaticamente.</p>
+            <div class="card__rodape"><span class="tag tag--real">CASE REAL</span><span>abrir →</span></div>
+          </a>
+          <a class="card" href="agenda-whatsapp/">
+            <span class="card__arquivo">agenda_whatsapp.py</span>
+            <h3>Agenda com lembrete no WhatsApp</h3>
+            <p class="card__dor">Cliente marca e não aparece? Horário perdido é dinheiro perdido.</p>
+            <p>O cliente agenda por um link e recebe lembrete automático no WhatsApp um dia antes.</p>
+            <div class="card__rodape"><span class="tag">VER DEMO</span><span>abrir →</span></div>
+          </a>
+          <a class="card" href="atendente-ia/">
+            <span class="card__arquivo">atendente_ia.py</span>
+            <h3>Atendente com IA no WhatsApp</h3>
+            <p class="card__dor">Respondendo "que horas abre?" 50 vezes por dia?</p>
+            <p>Uma IA responde horário, preço, cardápio e endereço na hora — e chama você quando precisa.</p>
+            <div class="card__rodape"><span class="tag">VER DEMO</span><span>abrir →</span></div>
+          </a>
+          <a class="card" href="relatorio-vendas/">
+            <span class="card__arquivo">relatorio_vendas.py</span>
+            <h3>Relatório de vendas automático</h3>
+            <p class="card__dor">Não sabe ao certo quanto vendeu na semana nem o que mais sai?</p>
+            <p>Toda segunda chega no seu WhatsApp um resumo com totais, campeão de vendas e gráfico.</p>
+            <div class="card__rodape"><span class="tag">VER DEMO</span><span>abrir →</span></div>
+          </a>
+          <a class="card" href="leitor-notas/">
+            <span class="card__arquivo">leitor_notas.py</span>
+            <h3>Leitor de notas fiscais</h3>
+            <p class="card__dor">Horas digitando nota fiscal em planilha?</p>
+            <p>O sistema lê as notas (PDF/XML) e monta a planilha organizada pra você.</p>
+            <div class="card__rodape"><span class="tag">VER DEMO</span><span>abrir →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="sobre">
+      <div class="container sobre">
+        <div>
+          <h2>sobre</h2>
+          <p class="prompt">whoami</p>
+          <p><strong>Gustavo Rubens Silva Santana</strong> — Teresina, PI.</p>
+          <p class="suave" style="margin:.75rem 0 1.25rem">Estudante de Análise e Desenvolvimento de Sistemas, com foco em entregar soluções funcionais e automatizar processos. Já entreguei site para cliente real e coordeno a formação técnica de uma liga acadêmica.</p>
+          <ul class="lista-term">
+            <li><strong>Diretor de Ensino</strong> — Liga Acadêmica de Sistemas Inteligentes (2026 – atual): capacito 15 membros em microcontroladores, Python, eletrônica e visão computacional.</li>
+            <li><strong>Freelancer — IADED</strong>: landing page responsiva com gestão por Google Sheets e fotos do Instagram, entregue em 2 semanas.</li>
+            <li><strong>Tecnólogo em ADS</strong> — Senac-SP (2026.2 – 2028.2).</li>
+            <li>Cursos: Python (Cisco Networking, 2026) · Programador Web (IFRS) · SwiftUI (Eldorado, 2026).</li>
+            <li>Estudando: bancos de dados e criação de agentes de IA do zero.</li>
+            <li>Idiomas: português (nativo), inglês intermediário.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="prompt">cat stack.txt</p>
+          <div class="stack">
+            <span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>SQL</span><span>C++</span>
+            <span>MySQL</span><span>PostgreSQL</span><span>SQL Server</span><span>APIs em nuvem</span>
+            <span>Google Sheets API</span><span>Arduino / ESP32</span><span>Visão computacional</span><span>Git / GitHub</span>
+          </div>
+          <p class="prompt" style="margin-top:2rem">cat soft_skills.txt</p>
+          <div class="stack"><span>liderança</span><span>comunicação</span><span>trabalho em equipe</span><span>resolução de problemas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="contato">
+      <div class="container">
+        <h2>contato</h2>
+        <p class="prompt">./contratar --agora</p>
+        <p style="max-width:50ch;margin-bottom:1.5rem">Tem uma tarefa repetitiva que toma o seu tempo? Me conta qual é — eu digo se dá pra automatizar.</p>
+        <a class="btn" href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener">[ FALAR NO WHATSAPP ]</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <ul class="contatos">
+        <li><a href="mailto:eugustavo61@gmail.com">eugustavo61@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/gustavo-rubens-silva-santana-24a2163a5/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/eugustavo61-spec" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://wa.me/5586981898188" target="_blank" rel="noopener">(86) 98189-8188</a></li>
+      </ul>
+      <p style="margin-top:1rem">© 2026 gustavo.dev</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
