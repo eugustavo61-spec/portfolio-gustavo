@@ -3,6 +3,7 @@
   const OCUPADOS = [['10:00', '15:00'], ['09:00', '11:00', '16:00'], ['14:00'], ['09:00', '10:00', '17:00'], ['11:00', '13:00']];
   const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const estado = { dia: 0, servico: SERVICOS[0][0], hora: '' };
+  let timers = [];
 
   // próximos 5 dias, pulando domingo
   const dias = [];
@@ -54,17 +55,19 @@
     const msgErro = validarAgendamento(ag);
     erro.textContent = msgErro || '';
     if (msgErro) return;
+    timers.forEach(clearTimeout);
+    timers = [];
     msgs.innerHTML = '';
     balao('Agora', 'sistema');
     balao(mensagemConfirmacao(ag), 'eles');
     OCUPADOS[estado.dia].push(estado.hora);
     estado.hora = '';
     render();
-    setTimeout(() => {
+    timers.push(setTimeout(() => {
       balao('1 dia antes (enviado automaticamente)', 'sistema');
       balao(mensagemLembrete(ag), 'eles');
-      setTimeout(() => balao('1', 'eu'), 900);
-    }, 1500);
+      timers.push(setTimeout(() => balao('1', 'eu'), 900));
+    }, 1500));
     if (window.innerWidth < 900) msgs.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 

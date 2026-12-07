@@ -65,6 +65,37 @@ def nome(pagina):
     return pagina.strip("/") or "index"
 
 
+def checar_interacoes(nav, base):
+    falhas = []
+    pg = nav.new_page(viewport={"width": 375, "height": 812})
+    # agenda: dois agendamentos seguidos não podem misturar o lembrete antigo
+    pg.goto(base + "agenda-whatsapp/")
+    pg.fill("#nome", "Ana")
+    livres = pg.locator("#horas button:not([disabled])")
+    livres.nth(0).click()
+    pg.click("#form button[type=submit]")
+    pg.wait_for_timeout(300)
+    livres.nth(0).click()
+    segunda = pg.locator("#horas button.sel").text_content()
+    pg.click("#form button[type=submit]")
+    pg.wait_for_timeout(3000)
+    lembretes = [t for t in pg.locator("#msgs .balao").all_text_contents() if "Lembrete" in t]
+    if len(lembretes) != 1 or segunda not in lembretes[0]:
+        falhas.append(f"agenda: lembretes misturados após 2 agendamentos: {lembretes}")
+    # atendente: mensagem digitada durante "digitando..." não pode sumir
+    pg.goto(base + "atendente-ia/")
+    pg.fill("#entrada", "oi")
+    pg.press("#entrada", "Enter")
+    pg.fill("#entrada", "qual o cardapio")
+    pg.press("#entrada", "Enter")
+    pg.wait_for_timeout(2000)
+    textos = pg.locator("#msgs .balao--eu").all_text_contents()
+    if "qual o cardapio" not in textos and pg.input_value("#entrada") != "qual o cardapio":
+        falhas.append("atendente: mensagem digitada durante 'digitando...' sumiu")
+    pg.close()
+    return falhas
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else servir()
     PRINTS.mkdir(parents=True, exist_ok=True)
@@ -90,6 +121,7 @@ def main():
                 pg.screenshot(path=str(PRINTS / f"{nome(pagina)}-{tela}.png"), full_page=True)
                 pg.close()
             ctx.close()
+        falhas += checar_interacoes(nav, base)
         ctx = nav.new_context(viewport={"width": 375, "height": 812}, reduced_motion="reduce")
         pg = ctx.new_page()
         pg.goto(base, wait_until="load")

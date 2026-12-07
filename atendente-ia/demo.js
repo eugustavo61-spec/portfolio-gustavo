@@ -15,7 +15,7 @@
 
   function enviar(texto) {
     const r = responder(texto);
-    if (!r || ocupado) return;
+    if (!r || ocupado) return false;
     ocupado = true;
     balao(texto.trim(), 'eu');
     status.textContent = 'digitando...';
@@ -25,12 +25,12 @@
       status.textContent = 'online';
       ocupado = false;
     }, 700);
+    return true;
   }
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    enviar(entrada.value);
-    entrada.value = '';
+    if (enviar(entrada.value)) entrada.value = '';
   });
   document.getElementById('sugestoes').addEventListener('click', e => {
     if (e.target.tagName === 'BUTTON') enviar(e.target.textContent);
