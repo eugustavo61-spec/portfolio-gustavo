@@ -16,6 +16,38 @@ RAIZ = Path(__file__).resolve().parent.parent
 PRINTS = RAIZ / "tools" / "prints"
 PAGINAS = ["", "site-planilha/", "agenda-whatsapp/", "atendente-ia/", "relatorio-vendas/", "leitor-notas/"]
 TELAS = {"375": (375, 812), "1366": (1366, 768)}
+URL_BASE = "https://eugustavo61-spec.github.io/portfolio-gustavo/"
+AVISOS = {
+    "site-planilha/": "Demonstração ilustrativa — veja o site real",
+    "agenda-whatsapp/": "Demonstração com dados fictícios",
+    "atendente-ia/": "Demonstração com dados fictícios",
+    "relatorio-vendas/": "Demonstração com dados fictícios",
+    "leitor-notas/": "Demonstração com dados fictícios",
+}
+META = """() => {
+  const q = s => document.querySelector(s);
+  const c = s => (q(s) && q(s).getAttribute('content')) || '';
+  return { title: document.title, desc: c('meta[name=description]'), viewport: c('meta[name=viewport]'),
+           ogt: c('meta[property="og:title"]'), ogd: c('meta[property="og:description"]'),
+           ogi: c('meta[property="og:image"]'), ogu: c('meta[property="og:url"]'),
+           icon: !!q('link[rel=icon]'), texto: document.body.innerText };
+}"""
+
+
+def checar_meta(pagina, m):
+    erros = []
+    for k in ("title", "desc", "viewport", "ogt", "ogd"):
+        if not m[k]:
+            erros.append(f"{nome(pagina)}: falta {k}")
+    if not m["ogi"].startswith(URL_BASE):
+        erros.append(f"{nome(pagina)}: og:image deve começar com {URL_BASE}")
+    if m["ogu"] != URL_BASE + pagina:
+        erros.append(f"{nome(pagina)}: og:url deveria ser {URL_BASE + pagina}")
+    if not m["icon"]:
+        erros.append(f"{nome(pagina)}: falta favicon")
+    if pagina in AVISOS and AVISOS[pagina] not in m["texto"]:
+        erros.append(f"{nome(pagina)}: falta aviso '{AVISOS[pagina]}'")
+    return erros
 
 
 def servir():
@@ -53,9 +85,17 @@ def main():
                     falhas.append(f"{nome(pagina)} @{tela}: rolagem horizontal ({sw} > {iw})")
                 for e in erros:
                     falhas.append(f"{nome(pagina)} @{tela}: erro de console: {e}")
+                if tela == "375":
+                    falhas += checar_meta(pagina, pg.evaluate(META))
                 pg.screenshot(path=str(PRINTS / f"{nome(pagina)}-{tela}.png"), full_page=True)
                 pg.close()
             ctx.close()
+        ctx = nav.new_context(viewport={"width": 375, "height": 812}, reduced_motion="reduce")
+        pg = ctx.new_page()
+        pg.goto(base, wait_until="load")
+        if pg.locator("#chuva").is_visible():
+            falhas.append("index: chuva de código visível com prefers-reduced-motion")
+        ctx.close()
         nav.close()
     if falhas:
         print("FALHOU:\n" + "\n".join(falhas))
