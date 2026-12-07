@@ -38,3 +38,15 @@ test('mensagem de resumo cita total e campeão', () => {
 test('dados de exemplo têm 7 dias', () => {
   assert.strictEqual(resumir(VENDAS_EXEMPLO).porDia.length, 7);
 });
+
+test('vendas de exemplo cobrem os 7 dias até ontem, com sábado como dia mais movimentado', () => {
+  const { gerarVendas } = require('../relatorio-vendas/logica.js');
+  const v = gerarVendas(new Date(2027, 2, 10, 15, 0)); // qua 10/03/2027
+  assert.deepStrictEqual(resumir(v).porDia.map(d => d.data),
+    ['2027-03-03', '2027-03-04', '2027-03-05', '2027-03-06', '2027-03-07', '2027-03-08', '2027-03-09']);
+  assert.strictEqual(v.length, 37);
+  const linhas = {};
+  v.forEach(x => (linhas[x.data] = (linhas[x.data] || 0) + 1));
+  const maior = Object.entries(linhas).sort((a, b) => b[1] - a[1])[0][0];
+  assert.strictEqual(maior, '2027-03-06'); // sábado
+});

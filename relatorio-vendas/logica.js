@@ -1,12 +1,19 @@
 // Relatório semanal simulado do "Mercadinho Bom Preço" (negócio fictício).
-const VENDAS_EXEMPLO = (function () {
+// Gera vendas dos 7 dias até ontem (as datas acompanham o dia da visita).
+function gerarVendas(hoje) {
   const produtos = [['Arroz 5kg', 27.9], ['Feijão 1kg', 8.5], ['Café 500g', 18.9], ['Óleo 900ml', 7.99], ['Leite 1L', 5.49], ['Açúcar 2kg', 9.9], ['Pão de forma', 8.99]];
-  const dias = ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'];
+  const p2 = n => String(n).padStart(2, '0');
+  const dias = [];
+  for (let i = 7; i >= 1; i--) {
+    const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - i);
+    dias.push(d);
+  }
   let semente = 7;
   const aleat = n => (semente = (semente * 9301 + 49297) % 233280) % n; // determinístico
   const vendas = [];
-  dias.forEach((data, i) => {
-    const linhas = 4 + (i % 3) + (i === 5 ? 3 : 0); // sábado vende mais
+  dias.forEach((d, i) => {
+    const data = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    const linhas = 4 + (i % 3) + (d.getDay() === 6 ? 3 : 0); // sábado vende mais
     for (let k = 0; k < linhas; k++) {
       const [produto, preco] = produtos[k === 0 ? 0 : aleat(produtos.length)];
       const qtd = 1 + aleat(6);
@@ -14,7 +21,8 @@ const VENDAS_EXEMPLO = (function () {
     }
   });
   return vendas;
-})();
+}
+const VENDAS_EXEMPLO = gerarVendas(new Date());
 
 function resumir(vendas) {
   const total = vendas.reduce((s, v) => s + v.valor, 0);
@@ -47,4 +55,4 @@ function mensagemResumo(r) {
     (melhor ? `\n📅 Melhor dia: ${d}/${m} (${formatarReal(melhor.total)})` : '');
 }
 
-if (typeof module !== 'undefined') module.exports = { resumir, formatarReal, mensagemResumo, VENDAS_EXEMPLO };
+if (typeof module !== 'undefined') module.exports = { gerarVendas, resumir, formatarReal, mensagemResumo, VENDAS_EXEMPLO };

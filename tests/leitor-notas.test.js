@@ -23,3 +23,8 @@ test('existem 3 notas de exemplo com CNPJ formatado', () => {
   assert.strictEqual(NOTAS_EXEMPLO.length, 3);
   for (const n of NOTAS_EXEMPLO) assert.match(n.cnpj, /^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/);
 });
+
+test('notas de exemplo têm datas dos últimos dias (inclusive virando o ano)', () => {
+  const { gerarNotas } = require('../leitor-notas/logica.js');
+  assert.deepStrictEqual(gerarNotas(new Date(2027, 0, 2)).map(n => n.data), ['28/12/2026', '29/12/2026', '31/12/2026']);
+});
