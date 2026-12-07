@@ -1,6 +1,8 @@
 // Chuva de código no fundo do hero + menu mobile.
 function iniciarChuva(canvas) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Quem pede menos movimento vê a chuva mais lenta e mais fraca (não pisca, fica só no fundo).
+  const suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  canvas.dataset.modo = suave ? 'suave' : 'normal';
   const ctx = canvas.getContext('2d');
   const chars = '01アイウエオ<>{}$#';
   const T = 14;
@@ -23,7 +25,7 @@ function iniciarChuva(canvas) {
       ctx.fillText(chars[(Math.random() * chars.length) | 0], i * T, y * T);
       gotas[i] = y * T > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
     });
-  }, 60);
+  }, suave ? 160 : 60);
 }
 
 document.addEventListener('DOMContentLoaded', () => {

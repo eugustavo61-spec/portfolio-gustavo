@@ -125,8 +125,9 @@ def main():
         ctx = nav.new_context(viewport={"width": 375, "height": 812}, reduced_motion="reduce")
         pg = ctx.new_page()
         pg.goto(base, wait_until="load")
-        if pg.locator("#chuva").is_visible():
-            falhas.append("index: chuva de código visível com prefers-reduced-motion")
+        pg.wait_for_timeout(500)
+        if not pg.locator("#chuva").is_visible() or pg.get_attribute("#chuva", "data-modo") != "suave":
+            falhas.append("index: com prefers-reduced-motion a chuva deve aparecer em modo suave")
         ctx.close()
         nav.close()
     if falhas:

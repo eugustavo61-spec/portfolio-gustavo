@@ -32,6 +32,17 @@ test('nenhum href/src começa com "/" (site roda em subpasta)', () => {
   }
 });
 
+test('links locais apontam para arquivo (funciona abrindo do computador)', () => {
+  for (const f of htmls(RAIZ)) {
+    for (const r of refs(fs.readFileSync(f, 'utf8'))) {
+      if (externo(r) || r === '') continue;
+      const limpo = r.split(/[?#]/)[0];
+      assert.ok(limpo !== '' ? !(limpo.endsWith('/') || limpo === '.' || limpo === '..') : true,
+        `${path.relative(RAIZ, f)}: "${r}" aponta para pasta; use .../index.html`);
+    }
+  }
+});
+
 test('todo caminho relativo local existe no disco', () => {
   for (const f of htmls(RAIZ)) {
     for (const r of refs(fs.readFileSync(f, 'utf8'))) {

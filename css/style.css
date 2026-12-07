@@ -121,6 +121,6 @@ th { background: var(--bg-card); color: var(--verde); font-family: var(--mono); 
   .grade { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #chuva { display: none; }
+  #chuva { opacity: .28; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
