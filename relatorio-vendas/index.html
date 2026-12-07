@@ -1,2 +1,119 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>relatorio-vendas</title><link rel="stylesheet" href="../css/style.css"></head><body><main class="container secao"><p>Em construção.</p><a href="../#produtos">voltar</a></main></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório de vendas automático — gustavo.dev</title>
+  <meta name="description" content="Toda segunda, um resumo das suas vendas no WhatsApp: faturamento, ticket médio, produto campeão e gráfico. Sem abrir planilha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .log { font-family: var(--mono); font-size: .85rem; color: var(--texto-suave); min-height: 1.5em; margin: 1rem 0; white-space: pre-line; }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: 1.25rem; }
+    .kpi { background: var(--bg-card); border: 1px solid var(--borda); padding: .9rem; }
+    .kpi span { display: block; font-family: var(--mono); font-size: .75rem; color: var(--texto-suave); }
+    .kpi b { font-family: var(--mono); color: var(--verde); font-size: clamp(1rem, 4vw, 1.35rem); word-break: break-word; }
+    .resultado { display: none; gap: 1.5rem; }
+    .resultado.visivel { display: grid; }
+    .grafico { background: var(--bg-card); border: 1px solid var(--borda); padding: 1rem; }
+    .grafico svg { width: 100%; height: auto; display: block; }
+    @media (min-width: 900px) {
+      .kpis { grid-template-columns: repeat(4, 1fr); }
+      .resultado.visivel { grid-template-columns: 1fr 380px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="nav__logo" href="../">&gt; gustavo.dev</a>
+      <a class="voltar" href="../#produtos">← produtos</a>
+    </div>
+  </nav>
+
+  <header class="hero hero--produto">
+    <div class="container">
+      <p class="prompt">python relatorio_vendas.py --semana</p>
+      <h1>Relatório de vendas automático</h1>
+      <p class="dor">As vendas estão no caixa ou numa planilha, mas ninguém tem tempo de somar. Você não sabe ao certo quanto faturou, qual dia vende mais nem o que precisa repor.</p>
+      <p class="sub">Toda segunda de manhã chega no seu WhatsApp um resumo da semana: faturamento, ticket médio, produto campeão e gráfico por dia.</p>
+      <span class="tag">DEMO</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+        <h2>como funciona</h2>
+        <ol class="passos">
+          <li><strong>Lê suas vendas</strong><br>Do sistema de caixa, da planilha que você já usa ou de um arquivo exportado.</li>
+          <li><strong>Calcula tudo sozinho</strong><br>Totais, médias, campeões de venda e comparação entre os dias.</li>
+          <li><strong>Envia pra você</strong><br>Resumo no WhatsApp ou e-mail, no dia e horário que você escolher.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>teste agora</h2>
+        <div class="demo">
+          <p class="aviso-demo">Demonstração com dados fictícios</p>
+          <p class="prompt">head vendas_semana.csv</p>
+          <div class="tabela-wrap">
+            <table>
+              <thead><tr><th>data</th><th>produto</th><th>qtd</th><th>valor</th></tr></thead>
+              <tbody id="previa"></tbody>
+            </table>
+          </div>
+          <p class="suave" id="linhas" style="font-size:.85rem;margin-top:.4rem"></p>
+          <button class="btn cta" id="gerar" type="button">[ GERAR RELATÓRIO DA SEMANA ]</button>
+          <div class="log" id="log" aria-live="polite"></div>
+          <div class="resultado" id="resultado">
+            <div>
+              <div class="kpis" id="kpis"></div>
+              <div class="grafico">
+                <p class="prompt">faturamento por dia</p>
+                <div id="grafico"></div>
+              </div>
+            </div>
+            <div class="celular">
+              <div class="celular__topo">
+                <div class="celular__avatar">📊</div>
+                <div><strong>Relatórios</strong><div class="celular__status">segunda, 08:00</div></div>
+              </div>
+              <div class="celular__msgs"><div class="balao balao--eles" id="mensagem"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>o que você ganha</h2>
+        <ul class="beneficios">
+          <li>Saber exatamente quanto vendeu, sem abrir planilha.</li>
+          <li>Descobrir o que mais sai e o melhor dia — para comprar e escalar melhor.</li>
+          <li>Decisões com números, não no "achômetro".</li>
+          <li>Funciona com o que você já usa hoje.</li>
+        </ul>
+        <a class="btn cta" href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20a%20demo%20de%20Relat%C3%B3rio%20de%20vendas%20autom%C3%A1tico%20e%20quero%20saber%20mais." target="_blank" rel="noopener">[ QUERO MEU RELATÓRIO ]</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <ul class="contatos">
+        <li><a href="../#produtos">← ver outros produtos</a></li>
+        <li><a href="mailto:eugustavo61@gmail.com">eugustavo61@gmail.com</a></li>
+        <li><a href="https://wa.me/5586981898188" target="_blank" rel="noopener">(86) 98189-8188</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="logica.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
