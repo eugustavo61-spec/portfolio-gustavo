@@ -1,3 +1,119 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>site-planilha</title><link rel="stylesheet" href="../css/style.css"></head>
-<body><main class="container secao"><h1>site-planilha</h1><p>Em construção.</p><a class="voltar" href="../#produtos">← produtos</a></main></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site gerenciado por planilha — gustavo.dev</title>
+  <meta name="description" content="Atualize textos, preços e horários do seu site editando uma planilha. Sem programador, sem painel complicado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .planilha-demo { display: grid; gap: 1.25rem; }
+    .planilha td[contenteditable] { background: #000; cursor: text; }
+    .planilha td[contenteditable]:focus { outline: 2px solid var(--verde); }
+    .mini-site { background: #fff8f0; color: #3b2a20; border-radius: 6px; overflow: hidden; font-family: Georgia, serif; }
+    .mini-site__topo { background: #c2185b; color: #fff; padding: .6rem 1rem; font-weight: 700; }
+    .mini-site__corpo { padding: 1.5rem 1rem; text-align: center; }
+    .mini-site__corpo h4 { font-size: 1.6rem; color: #c2185b; margin-bottom: .3rem; }
+    .mini-site__info { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; margin-top: 1rem; font-family: var(--sans); font-size: .9rem; }
+    .mini-site__btn { display: inline-block; margin-top: 1rem; background: #25d366; color: #fff; padding: .45rem .9rem; border-radius: 20px; font-family: var(--sans); font-size: .85rem; }
+    .flash { animation: flash .6s; }
+    @keyframes flash { from { box-shadow: 0 0 0 3px var(--verde); } to { box-shadow: none; } }
+    .prints { display: grid; gap: 1rem; grid-template-columns: 1fr; align-items: start; }
+    .prints img { border: 1px solid var(--borda); }
+    @media (min-width: 768px) {
+      .planilha-demo { grid-template-columns: 1fr 1fr; }
+      .prints { grid-template-columns: 3fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="nav__logo" href="../">&gt; gustavo.dev</a>
+      <a class="voltar" href="../#produtos">← produtos</a>
+    </div>
+  </nav>
+
+  <header class="hero hero--produto">
+    <div class="container">
+      <p class="prompt">cat site_planilha.js</p>
+      <h1>Site gerenciado por planilha</h1>
+      <p class="dor">Toda vez que muda um horário, um preço ou uma foto, você precisa chamar um programador — e esperar.</p>
+      <p class="sub">Aqui você edita uma planilha (como já faz no dia a dia) e o site se atualiza sozinho. As fotos do seu Instagram aparecem no site automaticamente.</p>
+      <span class="tag tag--real">CASE REAL</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+        <h2>como funciona</h2>
+        <ol class="passos">
+          <li><strong>Você edita a planilha</strong><br>Textos, horários, preços e contatos ficam numa planilha do Google que só você controla.</li>
+          <li><strong>O site lê a planilha</strong><br>Cada visita carrega os dados mais recentes. Nada de painel, login ou código.</li>
+          <li><strong>Instagram integrado</strong><br>Postou no perfil? A foto entra na galeria do site sem você fazer nada.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>teste agora</h2>
+        <div class="demo">
+          <p class="aviso-demo">Demonstração ilustrativa — veja o site real</p>
+          <p class="suave" style="margin-bottom:1rem">Clique numa célula da coluna <strong>valor</strong> e edite. O site ao lado muda na hora.</p>
+          <div class="planilha-demo">
+            <div class="tabela-wrap">
+              <table class="planilha">
+                <thead><tr><th>campo</th><th>valor</th></tr></thead>
+                <tbody id="planilha"></tbody>
+              </table>
+            </div>
+            <div class="mini-site" id="mini-site" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>case real: IADED</h2>
+        <p style="max-width:65ch;margin-bottom:1.25rem">Landing page responsiva para uma igreja em Teresina, desenvolvida em <strong>2 semanas</strong>. As informações do site são gerenciadas pela equipe direto numa planilha do Google Sheets, e a galeria se atualiza com as postagens do Instagram — sem depender de programador.</p>
+        <div class="prints">
+          <img src="img/iaded-desktop.jpg" alt="Site da IADED no computador" loading="lazy" width="1366" height="800">
+          <img src="img/iaded-mobile.jpg" alt="Site da IADED no celular" loading="lazy" width="390" height="780">
+        </div>
+        <a class="btn btn--ghost cta" href="https://iaded.com.br/" target="_blank" rel="noopener">Ver o site real no ar ↗</a>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>o que você ganha</h2>
+        <ul class="beneficios">
+          <li>Atualiza o site em segundos, pelo celular, sem pagar por cada alteração.</li>
+          <li>Galeria sempre viva com as fotos do Instagram.</li>
+          <li>Site rápido, bonito no celular e com botão de WhatsApp.</li>
+          <li>Sem mensalidade de plataforma: hospedagem simples e barata.</li>
+        </ul>
+        <a class="btn cta" href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20a%20demo%20de%20Site%20gerenciado%20por%20planilha%20e%20quero%20saber%20mais." target="_blank" rel="noopener">[ QUERO UM SITE ASSIM ]</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <ul class="contatos">
+        <li><a href="../#produtos">← ver outros produtos</a></li>
+        <li><a href="mailto:eugustavo61@gmail.com">eugustavo61@gmail.com</a></li>
+        <li><a href="https://wa.me/5586981898188" target="_blank" rel="noopener">(86) 98189-8188</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="logica.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
