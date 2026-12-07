@@ -1,2 +1,112 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>agenda-whatsapp</title><link rel="stylesheet" href="../css/style.css"></head><body><main class="container secao"><p>Em construção.</p><a href="../#produtos">voltar</a></main></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda com lembrete no WhatsApp — gustavo.dev</title>
+  <meta name="description" content="Seus clientes agendam por um link e recebem lembrete automático no WhatsApp. Menos faltas, agenda cheia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .agenda { display: grid; gap: 1.5rem; align-items: start; }
+    .rotulo { font-family: var(--mono); font-size: .85rem; color: var(--verde); margin: 1rem 0 .5rem; display: block; }
+    .rotulo:first-child { margin-top: 0; }
+    .opcoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .opcoes button { background: transparent; border: 1px solid var(--borda); color: var(--texto); font-family: var(--mono); font-size: .85rem; padding: .5rem .7rem; cursor: pointer; min-width: 64px; }
+    .opcoes button:hover:not(:disabled) { border-color: var(--verde); }
+    .opcoes button.sel { background: var(--verde); color: #000; border-color: var(--verde); }
+    .opcoes button:disabled { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+    @media (min-width: 900px) { .agenda { grid-template-columns: 1fr 380px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="nav__logo" href="../">&gt; gustavo.dev</a>
+      <a class="voltar" href="../#produtos">← produtos</a>
+    </div>
+  </nav>
+
+  <header class="hero hero--produto">
+    <div class="container">
+      <p class="prompt">python agenda_whatsapp.py</p>
+      <h1>Agenda com lembrete no WhatsApp</h1>
+      <p class="dor">Cliente marca, esquece e não aparece. O horário fica vazio, você perde dinheiro — e ainda passa o dia anotando agendamento no caderno.</p>
+      <p class="sub">Seus clientes escolhem o horário por um link, recebem a confirmação na hora e um lembrete automático no WhatsApp um dia antes.</p>
+      <span class="tag">DEMO</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+        <h2>como funciona</h2>
+        <ol class="passos">
+          <li><strong>Cliente abre o link</strong><br>Você coloca o link no Instagram e no WhatsApp. Ele vê só os horários livres.</li>
+          <li><strong>Agenda em 30 segundos</strong><br>Escolhe dia, serviço e horário. A confirmação chega no WhatsApp dele na hora.</li>
+          <li><strong>Lembrete automático</strong><br>Um dia antes, ele recebe um lembrete e pode confirmar ou remarcar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>teste agora</h2>
+        <div class="demo">
+          <p class="aviso-demo">Demonstração com dados fictícios</p>
+          <div class="agenda">
+            <form id="form" novalidate>
+              <span class="rotulo">1. dia</span>
+              <div class="opcoes" id="dias"></div>
+              <span class="rotulo">2. serviço</span>
+              <div class="opcoes" id="servicos"></div>
+              <span class="rotulo">3. horário</span>
+              <div class="opcoes" id="horas"></div>
+              <label class="rotulo" for="nome">4. seu nome</label>
+              <input class="campo" id="nome" type="text" placeholder="Ex.: Ana" autocomplete="off">
+              <p class="erro" id="erro" role="alert"></p>
+              <button class="btn" type="submit">[ AGENDAR ]</button>
+            </form>
+            <div class="celular">
+              <div class="celular__topo">
+                <div class="celular__avatar">N</div>
+                <div><strong>Navalha de Ouro</strong><div class="celular__status">conta comercial</div></div>
+              </div>
+              <div class="celular__msgs" id="msgs" aria-live="polite">
+                <div class="balao balao--sistema">As mensagens aparecem aqui quando você agendar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>o que você ganha</h2>
+        <ul class="beneficios">
+          <li>Menos faltas: o lembrete faz o cliente lembrar (ou avisar que não vem).</li>
+          <li>Agenda aberta 24h — cliente marca até de madrugada.</li>
+          <li>Fim do caderno e da troca de mensagens para achar um horário.</li>
+          <li>Você vê o dia organizado no celular.</li>
+        </ul>
+        <a class="btn cta" href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20a%20demo%20de%20Agenda%20com%20lembrete%20no%20WhatsApp%20e%20quero%20saber%20mais." target="_blank" rel="noopener">[ QUERO UMA AGENDA ASSIM ]</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <ul class="contatos">
+        <li><a href="../#produtos">← ver outros produtos</a></li>
+        <li><a href="mailto:eugustavo61@gmail.com">eugustavo61@gmail.com</a></li>
+        <li><a href="https://wa.me/5586981898188" target="_blank" rel="noopener">(86) 98189-8188</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="logica.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
