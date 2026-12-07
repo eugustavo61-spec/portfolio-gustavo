@@ -1,0 +1,4 @@
+tools/prints/
+node_modules/
+__pycache__/
+.superpowers/
