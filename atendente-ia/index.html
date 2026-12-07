@@ -1,2 +1,112 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>atendente-ia</title><link rel="stylesheet" href="../css/style.css"></head><body><main class="container secao"><p>Em construção.</p><a href="../#produtos">voltar</a></main></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atendente com IA no WhatsApp — gustavo.dev</title>
+  <meta name="description" content="Uma IA que responde seus clientes no WhatsApp 24h: horário, cardápio, preço, entrega e endereço. Teste a demonstração.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .chat-wrap { display: grid; gap: 1.5rem; align-items: start; }
+    .celular__form { display: flex; gap: .4rem; padding: .6rem; background: #202c33; }
+    .celular__form input { flex: 1; min-width: 0; background: #2a3942; border: 0; border-radius: 20px; padding: .55rem .9rem; color: #e9edef; font: inherit; }
+    .celular__form button { background: #00a884; border: 0; color: #fff; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-size: 1rem; flex-shrink: 0; }
+    .sugestoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .sugestoes button { background: transparent; border: 1px solid var(--borda); color: var(--texto); font-family: var(--mono); font-size: .82rem; padding: .45rem .7rem; cursor: pointer; }
+    .sugestoes button:hover { border-color: var(--verde); color: var(--verde); }
+    @media (min-width: 768px) { .chat-wrap { grid-template-columns: 380px 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="nav__logo" href="../">&gt; gustavo.dev</a>
+      <a class="voltar" href="../#produtos">← produtos</a>
+    </div>
+  </nav>
+
+  <header class="hero hero--produto">
+    <div class="container">
+      <p class="prompt">python atendente_ia.py</p>
+      <h1>Atendente com IA no WhatsApp</h1>
+      <p class="dor">"Que horas abre?", "Faz entrega?", "Quanto custa?" — você responde as mesmas perguntas o dia inteiro, e cliente que espera muito compra do concorrente.</p>
+      <p class="sub">Uma IA treinada com as informações do seu negócio responde na hora, 24h por dia, e chama você só quando precisa.</p>
+      <span class="tag">DEMO</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+        <h2>como funciona</h2>
+        <ol class="passos">
+          <li><strong>Você passa as informações</strong><br>Horário, cardápio ou serviços, preços, formas de pagamento, endereço e regras de entrega.</li>
+          <li><strong>A IA atende no seu WhatsApp</strong><br>Responde em segundos, com educação e no tom da sua marca — mesmo de madrugada.</li>
+          <li><strong>Você entra quando precisa</strong><br>Pergunta fora do roteiro? A IA avisa o cliente e passa a conversa para você.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>teste agora</h2>
+        <div class="demo">
+          <p class="aviso-demo">Demonstração com dados fictícios</p>
+          <div class="chat-wrap">
+            <div class="celular">
+              <div class="celular__topo">
+                <div class="celular__avatar">B</div>
+                <div><strong>Brasa Burger</strong><div class="celular__status" id="status">online</div></div>
+              </div>
+              <div class="celular__msgs" id="msgs" aria-live="polite"></div>
+              <form class="celular__form" id="form">
+                <input id="entrada" type="text" placeholder="Digite uma mensagem" autocomplete="off" aria-label="Mensagem">
+                <button type="submit" aria-label="Enviar">➤</button>
+              </form>
+            </div>
+            <div>
+              <p class="prompt">perguntas sugeridas</p>
+              <div class="sugestoes" id="sugestoes">
+                <button type="button">Que horas vocês abrem?</button>
+                <button type="button">Qual o cardápio?</button>
+                <button type="button">Entregam no Jockey?</button>
+                <button type="button">Aceita Pix?</button>
+                <button type="button">Vocês vendem pizza?</button>
+              </div>
+              <p class="suave" style="margin-top:1.25rem">Nesta demo as respostas são pré-programadas. No produto real, a IA entende frases livres e responde com as informações reais da sua empresa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>o que você ganha</h2>
+        <ul class="beneficios">
+          <li>Cliente respondido em segundos, a qualquer hora — menos vendas perdidas.</li>
+          <li>Horas por dia livres para atender quem está no balcão.</li>
+          <li>Respostas sempre corretas e padronizadas.</li>
+          <li>Você continua no controle: a IA passa para você o que ela não sabe.</li>
+        </ul>
+        <a class="btn cta" href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20a%20demo%20de%20Atendente%20com%20IA%20no%20WhatsApp%20e%20quero%20saber%20mais." target="_blank" rel="noopener">[ QUERO UM ATENDENTE ASSIM ]</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <ul class="contatos">
+        <li><a href="../#produtos">← ver outros produtos</a></li>
+        <li><a href="mailto:eugustavo61@gmail.com">eugustavo61@gmail.com</a></li>
+        <li><a href="https://wa.me/5586981898188" target="_blank" rel="noopener">(86) 98189-8188</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="logica.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
