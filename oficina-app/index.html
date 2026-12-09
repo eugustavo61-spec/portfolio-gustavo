@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App de gestão para oficina — gustavo.dev</title>
+  <meta name="description" content="App no celular para controlar carros, etapas da produção, agenda de entregas, contas e folha de uma oficina. Case real.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App de gestão para oficina — gustavo.dev">
+  <meta property="og:description" content="App no celular para controlar carros, etapas da produção, agenda de entregas, contas e folha de uma oficina. Case real.">
+  <meta property="og:url" content="https://eugustavo61-spec.github.io/portfolio-gustavo/oficina-app/">
+  <meta property="og:image" content="https://eugustavo61-spec.github.io/portfolio-gustavo/img/og.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="theme-color" content="#0a0e0a">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .app { background: #0f172a; border-radius: 14px; padding: 1rem; font-family: var(--sans); color: #e2e8f0; max-width: 460px; }
+    .app__topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; gap: .5rem; }
+    .app__topo h3 { font-family: var(--sans); color: #fff; margin: 0; }
+    .app__resumo { font-size: .85rem; color: #94a3b8; margin-bottom: .75rem; }
+    .app__resumo b { color: #fff; }
+    .app__resumo .txt-atraso { color: #f87171; }
+    .app__resumo .txt-ok { color: #4ade80; }
+    #producao { display: grid; gap: .75rem; }
+    .carro { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: .8rem; }
+    .carro__topo { display: flex; justify-content: space-between; align-items: baseline; }
+    .carro__topo strong { color: #fff; }
+    .carro__prog { font-size: .75rem; color: #94a3b8; }
+    .prazo { font-size: .8rem; font-weight: 700; margin: .15rem 0 .4rem; }
+    .prazo--atrasado { color: #f87171; } .prazo--hoje { color: #fb923c; } .prazo--amanha { color: #facc15; }
+    .prazo--ok { color: #94a3b8; } .prazo--pronto { color: #4ade80; }
+    .carro__serv { background: #0f172a; border-radius: 6px; padding: .35rem .55rem; font-size: .85rem; margin-bottom: .5rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .6rem; }
+    .chip { font-size: .72rem; border: 1px solid #475569; border-radius: 999px; padding: .1rem .5rem; color: #cbd5e1; }
+    .chip--ok { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+    .chip--agora { background: #1e3a8a; border-color: #3b82f6; color: #dbeafe; }
+    .carro__btn, .app__btn { font: inherit; font-size: .85rem; font-weight: 600; border: 0; border-radius: 8px; padding: .45rem .8rem; cursor: pointer; background: #22c55e; color: #052e16; }
+    .carro__btn:disabled { background: #334155; color: #94a3b8; cursor: default; }
+    .app__btn { background: #334155; color: #e2e8f0; }
+    .demo-app { display: grid; gap: 1.5rem; align-items: start; }
+    .print-app { border: 1px solid var(--borda); border-radius: 8px; }
+    @media (min-width: 900px) { .demo-app { grid-template-columns: 460px 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="nav__logo" href="../index.html">&gt; gustavo.dev</a>
+      <a class="voltar" href="../index.html#produtos">← produtos</a>
+    </div>
+  </nav>
+
+  <header class="hero hero--produto">
+    <div class="container">
+      <p class="prompt">./oficina_app --start</p>
+      <h1>App de gestão para oficina</h1>
+      <p class="dor">Carro atrasado que ninguém viu, funcionário sem saber o que fazer, conta da maquininha que não fecha e folha calculada no caderno.</p>
+      <p class="sub">Um app no celular que mostra, numa tela só, cada carro da oficina, em que etapa ele está, quem está trabalhando nele e quando tem que sair.</p>
+      <span class="tag tag--real">CASE REAL</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+        <h2>o app em uso</h2>
+        <p style="max-width:65ch;margin-bottom:1.25rem">Feito para uma oficina de funilaria e pintura em Teresina, usado todo dia pelos sócios e pelos funcionários. Abre no navegador do celular como um app, sem instalar nada.</p>
+        <img class="print-app" src="img/app-telas.webp" alt="Quatro telas do app: painel do gestor, produção, agenda da semana e check-in de veículo" loading="lazy" width="1536" height="639">
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>o que ele faz</h2>
+        <ol class="passos">
+          <li><strong>Check-in do carro</strong><br>Registra o veículo, os problemas, o valor, a previsão de entrega e por quais fases ele vai passar.</li>
+          <li><strong>Produção por etapas</strong><br>Desmontagem, funilaria, pintura, montagem… Cada funcionário vê só as suas fases e marca o que concluiu.</li>
+          <li><strong>Agenda de entregas</strong><br>A semana inteira na tela, com os atrasados em vermelho no topo e o que sai hoje em destaque.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>teste agora</h2>
+        <div class="demo">
+          <p class="aviso-demo">Demonstração com dados fictícios</p>
+          <div class="demo-app">
+            <div class="app">
+              <div class="app__topo"><h3>Produção</h3><button type="button" class="app__btn" id="reiniciar">↻ reiniciar</button></div>
+              <p class="app__resumo" id="resumo" aria-live="polite"></p>
+              <div id="producao"></div>
+            </div>
+            <div>
+              <p style="margin-bottom:.75rem">Faça o papel do funcionário: clique em <strong>Concluir</strong> para avançar a etapa de um carro.</p>
+              <ul class="lista-term">
+                <li>a etapa atual fica azul, com quem está nela;</li>
+                <li>o prazo muda de cor: atrasado, hoje, amanhã;</li>
+                <li>terminou tudo? o carro aparece como pronto para entrega e sai da contagem de atrasados.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>além da produção</h2>
+        <ul class="beneficios">
+          <li>Painel do gestor com saldo da conta, carros abertos, contas a pagar e relatórios.</li>
+          <li>Contas separadas por sócio e cálculo automático das taxas da maquininha.</li>
+          <li>Despesas recorrentes, folha quinzenal (dias 15 e 30) e vales parcelados.</li>
+          <li>Controle dos carros de frotistas (locadoras) separado dos particulares.</li>
+          <li>Fechamento e relatórios enviados pelo WhatsApp.</li>
+          <li>Os dados ficam numa planilha do Google: sem servidor, sem mensalidade, e o dono pode abrir quando quiser.</li>
+        </ul>
+        <a class="btn cta" href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20o%20app%20de%20gest%C3%A3o%20para%20oficina%20e%20quero%20um%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">[ QUERO UM APP ASSIM ]</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <ul class="contatos">
+        <li><a href="../index.html#produtos">← ver outros produtos</a></li>
+        <li><a href="mailto:eugustavo61@gmail.com">eugustavo61@gmail.com</a></li>
+        <li><a href="https://wa.me/5586981898188" target="_blank" rel="noopener">(86) 98189-8188</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="logica.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

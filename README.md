@@ -1,6 +1,6 @@
 # gustavo.dev — portfólio de automações
 
-Site estático (HTML/CSS/JS puro) que apresenta 5 produtos de automação, cada um com página e demo interativa.
+Site estático (HTML/CSS/JS puro) que apresenta 6 produtos de automação, cada um com página e demo interativa.
 
 ## Estrutura
 - `index.html` — vitrine + sobre + contato

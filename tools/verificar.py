@@ -14,10 +14,11 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 PRINTS = RAIZ / "tools" / "prints"
-PAGINAS = ["", "site-planilha/", "agenda-whatsapp/", "atendente-ia/", "relatorio-vendas/", "leitor-notas/"]
+PAGINAS = ["", "oficina-app/", "site-planilha/", "agenda-whatsapp/", "atendente-ia/", "relatorio-vendas/", "leitor-notas/"]
 TELAS = {"375": (375, 812), "1366": (1366, 768)}
 URL_BASE = "https://eugustavo61-spec.github.io/portfolio-gustavo/"
 AVISOS = {
+    "oficina-app/": "Demonstração com dados fictícios",
     "site-planilha/": "Demonstração ilustrativa — veja o site real",
     "agenda-whatsapp/": "Demonstração com dados fictícios",
     "atendente-ia/": "Demonstração com dados fictícios",
