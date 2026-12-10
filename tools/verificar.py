@@ -129,6 +129,9 @@ def main():
         pg.wait_for_timeout(500)
         if not pg.locator("#chuva").is_visible() or pg.get_attribute("#chuva", "data-modo") != "suave":
             falhas.append("index: com prefers-reduced-motion a chuva deve aparecer em modo suave")
+        pg.wait_for_timeout(1500)
+        if pg.evaluate("(() => { const v = document.querySelector('.celular-video'); return !v || v.paused || v.playbackRate !== .5; })()"):
+            falhas.append("index: com prefers-reduced-motion o celular deve girar devagar (vídeo a 0.5x)")
         ctx.close()
         nav.close()
     if falhas:

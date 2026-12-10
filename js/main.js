@@ -54,14 +54,18 @@ function iniciarInclinacao() {
   }, { passive: true });
 }
 
-// Vídeo do celular girando (WebM transparente). Sem suporte ou com "reduzir movimento", fica o celular em CSS.
+// Vídeo do celular girando (WebM transparente). Sem suporte, fica o celular em CSS.
+// Quem pede menos movimento vê o giro mais lento, como na chuva.
 function iniciarVideoCelular() {
   const palco = document.getElementById('palco');
   const video = palco && palco.querySelector('.celular-video');
-  if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!video) return;
+  const suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  palco.dataset.modo = suave ? 'suave' : 'normal';
   const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent); // Safari não mostra a transparência
   if (safari || !video.canPlayType('video/webm; codecs="vp9"')) return;
   video.addEventListener('playing', () => palco.classList.add('com-video'), { once: true });
+  video.addEventListener('loadedmetadata', () => { if (suave) video.playbackRate = .5; });
   window.addEventListener('load', () => { video.src = video.dataset.src; video.play().catch(() => {}); });
   new IntersectionObserver(([e]) => { if (!video.src) return; e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(palco);
 }

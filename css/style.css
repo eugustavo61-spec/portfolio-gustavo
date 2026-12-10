@@ -193,4 +193,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
   #chuva { opacity: .14; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .revelar { opacity: 1; transform: none; }
+  .faixa__trilho { animation: correr 110s linear infinite !important; }
+  .faixa--reversa .faixa__trilho { animation-direction: reverse !important; }
 }
