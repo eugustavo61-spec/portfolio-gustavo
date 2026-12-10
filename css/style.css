@@ -157,6 +157,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 .hero--impacto p.sub { margin-bottom: 1.25rem; font-size: clamp(1rem, 1.6vw, 1.15rem); }
 .hero--impacto::before { inset: 10% 15% auto 15%; height: 70%; background: radial-gradient(closest-side, rgba(57, 255, 106, .16), transparent); }
 
+.celular-video { grid-area: 1 / 1; z-index: 1; display: none; width: calc(clamp(140px, min(16vw, 26vh), 230px) * 1.76); height: auto; margin: calc(clamp(140px, min(16vw, 26vh), 230px) * -.58) 0; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .6)); }
+.hero__palco.com-video .celular-video { display: block; }
+.hero__palco.com-video .celular-3d { display: none; }
+
 /* FAIXA CORRENDO */
 .faixa { overflow: hidden; border-top: 1px solid var(--linha); padding: 1.4rem 0; }
 .faixa__trilho { display: flex; width: max-content; animation: correr 38s linear infinite; }
