@@ -42,8 +42,21 @@ function iniciarRevelar() {
   });
 }
 
+// Celular do topo inclina levemente acompanhando o mouse.
+function iniciarInclinacao() {
+  const palco = document.getElementById('palco');
+  if (!palco || window.matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return;
+  const cel = palco.querySelector('.celular-3d');
+  window.addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    cel.style.setProperty('--ry', (-14 + x * 22).toFixed(1) + 'deg');
+    cel.style.setProperty('--rx', (8 - y * 14).toFixed(1) + 'deg');
+  }, { passive: true });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   iniciarRevelar();
+  iniciarInclinacao();
   const canvas = document.getElementById('chuva');
   if (canvas) iniciarChuva(canvas);
 
