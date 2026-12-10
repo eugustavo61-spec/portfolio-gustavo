@@ -17,7 +17,7 @@ function iniciarChuva(canvas) {
   window.addEventListener('resize', ajustar);
 
   setInterval(() => {
-    ctx.fillStyle = 'rgba(10,14,10,.12)';
+    ctx.fillStyle = 'rgba(10,11,10,.12)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#39ff6a';
     ctx.font = '12px monospace';
@@ -28,7 +28,22 @@ function iniciarChuva(canvas) {
   }, suave ? 160 : 60);
 }
 
+// Blocos aparecem suavemente ao rolar. Sem JS ou com "reduzir movimento", tudo fica visível.
+function iniciarRevelar() {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const alvos = document.querySelectorAll('main h2, .rotulo, .card, .passos li, .demo, .beneficios, .sobre > div, .contato-grande, .print-app, .prints');
+  const obs = new IntersectionObserver(entradas => entradas.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  alvos.forEach((el, i) => {
+    el.classList.add('revelar');
+    if (el.classList.contains('card')) el.style.transitionDelay = (i % 3) * 80 + 'ms';
+    obs.observe(el);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  iniciarRevelar();
   const canvas = document.getElementById('chuva');
   if (canvas) iniciarChuva(canvas);
 
