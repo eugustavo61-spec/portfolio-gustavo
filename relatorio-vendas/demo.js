@@ -14,7 +14,7 @@
     const barras = porDia.map((d, i) => {
       const h = (d.total / max) * 160;
       const x = i * larg + larg * 0.18, w = larg * 0.64;
-      return `<rect x="${x}" y="${base - h}" width="${w}" height="${h}" fill="#39ff6a" opacity="${d.total === max ? 1 : 0.55}">
+      return `<rect x="${x}" y="${base - h}" width="${w}" height="${h}" style="fill:var(--acento)" opacity="${d.total === max ? 1 : 0.55}">
           <animate attributeName="height" from="0" to="${h}" dur=".6s" fill="freeze"/>
           <animate attributeName="y" from="${base}" to="${base - h}" dur=".6s" fill="freeze"/></rect>
         <text x="${x + w / 2}" y="${base - h - 8}" text-anchor="middle" font-size="13" fill="#c8f7c5" font-family="monospace">${Math.round(d.total)}</text>

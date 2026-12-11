@@ -4,8 +4,9 @@ function iniciarChuva(canvas) {
   const suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   canvas.dataset.modo = suave ? 'suave' : 'normal';
   const ctx = canvas.getContext('2d');
-  const chars = '01アイウエオ<>{}$#';
+  const chars = '01{}<>/;=';
   const T = 14;
+  const cor = getComputedStyle(document.documentElement).getPropertyValue('--acento').trim() || '#cdf24a';
   let gotas = [];
 
   function ajustar() {
@@ -17,9 +18,9 @@ function iniciarChuva(canvas) {
   window.addEventListener('resize', ajustar);
 
   setInterval(() => {
-    ctx.fillStyle = 'rgba(10,11,10,.12)';
+    ctx.fillStyle = 'rgba(12,12,10,.12)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#39ff6a';
+    ctx.fillStyle = cor;
     ctx.font = '12px monospace';
     gotas.forEach((y, i) => {
       ctx.fillText(chars[(Math.random() * chars.length) | 0], i * T, y * T);
