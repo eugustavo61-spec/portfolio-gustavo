@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercadinho Bom Preço (modelo de site)</title>
+  <meta name="description" content="Modelo de site para mercadinho de bairro: estilo flat colorido, ofertas da semana em grade bento e pedido pelo WhatsApp.">
+  <meta name="theme-color" content="#0f8a4b">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../modelos.css">
+  <style>
+    :root { --verde: #0f8a4b; --verde-esc: #0a5c33; --amarelo: #ffc928; --vermelho: #e63946; --azul: #2a6fdb; --fundo: #f3f6f1; --txt: #14231a; }
+    body { background: var(--fundo); color: var(--txt); font-family: "Rubik", sans-serif; line-height: 1.55; }
+    h1, h2, h3 { line-height: 1; letter-spacing: -.02em; font-weight: 900; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--amarelo); color: var(--txt); text-decoration: none; font-weight: 700; padding: .9rem 1.4rem; border-radius: 14px; transition: transform .2s; }
+    .btn:hover { transform: translateY(-2px); }
+
+    .topo { background: var(--verde); color: #fff; }
+    .topo .wrap { display: flex; justify-content: space-between; align-items: center; height: 72px; gap: 1rem; }
+    .marca { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 900; font-size: 1.25rem; line-height: 1; }
+    .marca i { width: 40px; height: 40px; border-radius: 12px; background: var(--amarelo); display: grid; place-items: center; font-style: normal; color: var(--verde-esc); font-size: 1.3rem; }
+    .topo .tel { font-weight: 500; font-size: .9rem; opacity: .9; display: none; }
+
+    .hero { background: var(--verde); color: #fff; padding: 2.5rem 0 6rem; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; background: var(--amarelo); opacity: .95; }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(2.8rem, 9vw, 6rem); max-width: 12ch; }
+    .hero h1 span { color: var(--amarelo); }
+    .hero p { font-size: 1.15rem; max-width: 40ch; margin: 1.25rem 0 2rem; opacity: .92; }
+    .selos { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+    .selos span { background: rgba(255,255,255,.14); padding: .4rem .8rem; border-radius: 999px; font-size: .85rem; font-weight: 500; }
+
+    .ofertas { margin-top: -3.5rem; position: relative; z-index: 2; padding-bottom: 4rem; }
+    .ofertas__topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap; }
+    .ofertas__topo h2 { background: var(--vermelho); color: #fff; font-size: 1.3rem; padding: .6rem 1rem; border-radius: 12px; text-transform: uppercase; }
+    .ofertas__topo small { font-weight: 500; }
+    .bento { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+    .of { background: #fff; border-radius: 22px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 170px; position: relative; overflow: hidden; }
+    .of h3 { font-size: 1.15rem; font-weight: 700; }
+    .of .de { text-decoration: line-through; opacity: .5; font-size: .85rem; }
+    .of .por { font-size: 2rem; font-weight: 900; color: var(--vermelho); line-height: 1; }
+    .of .por small { font-size: .9rem; }
+    .of .pct { position: absolute; top: 1rem; right: 1rem; background: var(--amarelo); font-weight: 900; font-size: .8rem; padding: .25rem .55rem; border-radius: 8px; }
+    .of--grande { grid-column: span 2; background: var(--amarelo); min-height: 230px; }
+    .of--grande h3 { font-size: 1.8rem; font-weight: 900; max-width: 12ch; }
+    .of--grande .por { font-size: 3.4rem; color: var(--txt); }
+    .of--grande .pct { background: var(--vermelho); color: #fff; }
+    .of--azul { background: var(--azul); color: #fff; }
+    .of--azul .por { color: #fff; }
+
+    section { padding: 4rem 0; }
+    h2.titulo { font-size: clamp(2rem, 6vw, 3.4rem); margin-bottom: 2rem; }
+    .vantagens { display: grid; gap: 1rem; }
+    .vant { background: #fff; border-radius: 22px; padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+    .vant i { flex-shrink: 0; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 1.2rem; color: #fff; background: var(--verde); }
+    .vant:nth-child(2) i { background: var(--azul); } .vant:nth-child(3) i { background: var(--vermelho); }
+    .vant h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: .25rem; }
+
+    .pedido { background: var(--verde-esc); color: #fff; border-radius: 32px; padding: 2.5rem 1.5rem; display: grid; gap: 1.5rem; align-items: center; }
+    .pedido h2 { font-size: clamp(2rem, 5vw, 3rem); }
+    .pedido p { opacity: .85; }
+    .infos { display: grid; gap: .5rem; font-size: .95rem; }
+    .infos b { color: var(--amarelo); }
+    footer { text-align: center; padding: 1rem 0 6rem; font-size: .85rem; opacity: .7; }
+
+    @media (min-width: 820px) {
+      .topo .tel { display: block; }
+      .bento { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 180px; }
+      .of { min-height: 0; }
+      .of--grande { grid-row: span 2; }
+      .of--largo { grid-column: span 2; }
+      .vantagens { grid-template-columns: repeat(3, 1fr); }
+      .pedido { grid-template-columns: 1.3fr 1fr; padding: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="#"><i>B</i>Mercadinho<br>Bom Preço</a>
+      <span class="tel">Pedidos: (86) 0000-0000</span>
+      <a class="btn" href="#pedido">Fazer pedido</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>O mercado do bairro, <span>na sua porta.</span></h1>
+      <p>Mande a lista no WhatsApp e a gente separa, embala e entrega em até 1 hora. Preço de atacado em vários produtos.</p>
+      <a class="btn" href="#pedido">Mandar minha lista →</a>
+      <div class="selos"><span>Entrega grátis acima de R$ 80</span><span>Pix e cartão</span><span>Aberto todo dia</span></div>
+    </div>
+  </section>
+
+  <div class="ofertas">
+    <div class="wrap">
+      <div class="ofertas__topo"><h2>Ofertas da semana</h2><small>Válidas até domingo ou enquanto durar o estoque</small></div>
+      <div class="bento">
+        <article class="of of--grande"><span class="pct">-18%</span><h3>Arroz tipo 1 · 5 kg</h3><div><div class="de">R$ 33,90</div><div class="por"><small>R$</small> 27,90</div></div></article>
+        <article class="of"><span class="pct">-15%</span><h3>Feijão carioca 1 kg</h3><div><div class="de">R$ 9,99</div><div class="por"><small>R$</small> 8,50</div></div></article>
+        <article class="of of--azul"><h3>Leite integral 1 L</h3><div><div class="de">R$ 6,29</div><div class="por"><small>R$</small> 5,49</div></div></article>
+        <article class="of of--largo"><span class="pct">leve 3</span><h3>Café 500 g — leve 3, pague 2</h3><div><div class="de">R$ 56,70</div><div class="por"><small>R$</small> 37,80</div></div></article>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="titulo">Por que comprar aqui</h2>
+      <div class="vantagens">
+        <div class="vant"><i>1h</i><div><h3>Entrega rápida</h3><p>Pedido feito até 20h chega em até 1 hora no bairro.</p></div></div>
+        <div class="vant"><i>R$</i><div><h3>Preço justo</h3><p>Ofertas toda semana e preço de atacado acima de 6 unidades.</p></div></div>
+        <div class="vant"><i>✓</i><div><h3>Conferido na hora</h3><p>Separamos produto por produto e mandamos foto antes de sair.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pedido">
+    <div class="wrap">
+      <div class="pedido">
+        <div><h2>Manda a lista que a gente resolve.</h2><p>Pode ser foto do papel, áudio ou texto. Respondemos com o valor e o tempo de entrega.</p></div>
+        <div class="infos">
+          <div><b>Endereço:</b> Rua Exemplo, 300 — Bairro Centro</div>
+          <div><b>Horário:</b> Seg a Sáb 7h–21h · Dom 7h–13h</div>
+          <div style="margin-top:.75rem"><a class="btn" href="#pedido">Pedir pelo WhatsApp →</a></div>
+          <div style="font-size:.85rem;opacity:.8;margin-top:.5rem">O dono recebe um resumo de vendas toda segunda. <a href="../../relatorio-vendas/index.html" style="color:var(--amarelo)">Ver como →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>© Mercadinho Bom Preço · negócio fictício</footer>
+
+  <div class="faixa-modelo">Modelo de site · negócio fictício <a href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20o%20modelo%20de%20site%20para%20mercadinho%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um site assim →</a> <a href="../index.html">ver outros modelos</a></div>
+</body>
+</html>

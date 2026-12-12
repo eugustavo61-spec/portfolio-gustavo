@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navalha de Ouro — Barbearia (modelo de site)</title>
+  <meta name="description" content="Modelo de site para barbearia: estilo dark luxury retrô, agendamento online e WhatsApp.">
+  <meta name="theme-color" content="#0d0b08">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../modelos.css">
+  <style>
+    :root { --ouro: #c9a45c; --ouro-claro: #e8cf96; --bg: #0d0b08; --bg2: #16130e; --txt: #e9e2d3; --suave: #9a907e; }
+    body { background: var(--bg); color: var(--txt); font-family: "Outfit", sans-serif; font-weight: 300; line-height: 1.7; }
+    h1, h2, h3 { font-family: "DM Serif Display", serif; font-weight: 400; line-height: 1; color: #fff; }
+    a { color: inherit; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+    .linha-ouro { height: 1px; background: linear-gradient(90deg, transparent, var(--ouro), transparent); }
+
+    header.topo { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; }
+    .marca { font-family: "DM Serif Display", serif; font-size: 1.35rem; letter-spacing: .02em; text-decoration: none; }
+    .marca span { color: var(--ouro); font-style: italic; }
+    .topo nav { display: none; gap: 2rem; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; }
+    .topo nav a { text-decoration: none; color: var(--suave); }
+    .topo nav a:hover { color: var(--ouro-claro); }
+
+    .hero { position: relative; padding: 4rem 0 5rem; text-align: center; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(60% 50% at 50% 35%, rgba(201,164,92,.16), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 90px); pointer-events: none; }
+    .selo { display: inline-grid; place-items: center; width: 132px; height: 132px; border: 1px solid var(--ouro); border-radius: 50%; margin-bottom: 2rem; position: relative; }
+    .selo::after { content: ""; position: absolute; inset: 6px; border: 1px dashed rgba(201,164,92,.5); border-radius: 50%; }
+    .selo small { font-size: .62rem; letter-spacing: .3em; color: var(--ouro); text-transform: uppercase; display: block; }
+    .selo b { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 2.4rem; color: #fff; line-height: 1; display: block; }
+    .hero h1 { font-size: clamp(3.2rem, 12vw, 8.5rem); letter-spacing: -.02em; position: relative; }
+    .hero h1 em { color: var(--ouro); }
+    .hero p { max-width: 44ch; margin: 1.5rem auto 2.25rem; color: var(--suave); font-size: 1.1rem; position: relative; }
+    .btn-ouro { display: inline-block; background: var(--ouro); color: #120f0a; text-decoration: none; padding: 1rem 2.2rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .82rem; border: 1px solid var(--ouro); transition: background .25s, color .25s; position: relative; }
+    .btn-ouro:hover { background: transparent; color: var(--ouro-claro); }
+    .btn-linha { background: transparent; color: var(--ouro-claro); margin-left: .5rem; }
+    .btn-linha:hover { background: var(--ouro); color: #120f0a; }
+
+    section { padding: 5.5rem 0; }
+    .rot { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--ouro); margin-bottom: 1rem; display: block; }
+    h2 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 3rem; }
+    h2 em { color: var(--ouro); }
+
+    .precos { display: grid; gap: 0 4rem; }
+    .item { display: flex; align-items: baseline; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid rgba(201,164,92,.18); }
+    .item h3 { font-size: 1.55rem; }
+    .item p { font-size: .9rem; color: var(--suave); }
+    .item .pontos { flex: 1; border-bottom: 1px dotted rgba(201,164,92,.45); transform: translateY(-6px); min-width: 1.5rem; }
+    .item .valor { font-family: "DM Serif Display", serif; font-size: 1.6rem; color: var(--ouro-claro); white-space: nowrap; }
+
+    .sobre { background: var(--bg2); }
+    .sobre .wrap { display: grid; gap: 3rem; align-items: center; }
+    .moldura { aspect-ratio: 4/5; border: 1px solid var(--ouro); padding: 12px; }
+    .moldura div { height: 100%; background:
+      linear-gradient(180deg, transparent 40%, rgba(13,11,8,.85)),
+      repeating-linear-gradient(135deg, #2a2219 0 14px, #1f1a13 14px 28px); display: flex; align-items: flex-end; padding: 1.5rem; }
+    .moldura span { font-size: .72rem; letter-spacing: .25em; color: var(--suave); text-transform: uppercase; }
+    .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; border-top: 1px solid rgba(201,164,92,.25); padding-top: 1.75rem; }
+    .numeros b { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 2.4rem; color: var(--ouro-claro); display: block; line-height: 1; }
+    .numeros span { font-size: .8rem; color: var(--suave); }
+
+    .depo { display: grid; gap: 1.5rem; }
+    blockquote { border: 1px solid rgba(201,164,92,.22); padding: 2.75rem 2rem 2rem; position: relative; }
+    blockquote::before { content: "“"; font-family: "DM Serif Display", serif; font-size: 5rem; color: var(--ouro); position: absolute; top: -.35em; left: 1.25rem; line-height: 1; height: .6em; overflow: hidden; background: var(--bg); padding: 0 .4rem; }
+    blockquote p { font-size: 1.05rem; margin-bottom: 1rem; }
+    blockquote cite { font-style: normal; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); }
+
+    .agendar { text-align: center; background: radial-gradient(50% 80% at 50% 100%, rgba(201,164,92,.14), transparent); }
+    .agendar h2 { margin-bottom: 1rem; }
+    .info { display: grid; gap: 1.5rem; margin: 3rem auto 0; max-width: 820px; text-align: center; }
+    .info div { border-top: 1px solid rgba(201,164,92,.3); padding-top: 1rem; }
+    .info b { display: block; font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--ouro); margin-bottom: .35rem; font-weight: 400; }
+    footer { text-align: center; padding: 2.5rem 0 6rem; color: var(--suave); font-size: .85rem; }
+
+    @media (min-width: 800px) {
+      .topo nav { display: flex; }
+      .precos { grid-template-columns: 1fr 1fr; }
+      .sobre .wrap { grid-template-columns: 1fr 1.1fr; gap: 5rem; }
+      .depo { grid-template-columns: repeat(3, 1fr); }
+      .info { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topo">
+      <a class="marca" href="#">Navalha <span>de</span> Ouro</a>
+      <nav><a href="#servicos">Serviços</a><a href="#casa">A casa</a><a href="#agendar">Agendar</a></nav>
+    </header>
+  </div>
+  <div class="linha-ouro"></div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="selo"><div><small>desde</small><b>2014</b><small>Teresina</small></div></div>
+      <h1>Corte <em>clássico,</em><br>mão firme.</h1>
+      <p>Barbearia tradicional no centro de Teresina. Toalha quente, navalha afiada e um café enquanto você espera.</p>
+      <a class="btn-ouro" href="#agendar">Agendar horário</a><a class="btn-ouro btn-linha" href="#servicos">Ver preços</a>
+    </div>
+  </section>
+  <div class="linha-ouro"></div>
+
+  <section id="servicos">
+    <div class="wrap">
+      <span class="rot">Tabela da casa</span>
+      <h2>Serviços <em>&amp;</em> preços</h2>
+      <div class="precos">
+        <div class="item"><div><h3>Corte</h3><p>Tesoura ou máquina, finalizado com pomada</p></div><span class="pontos"></span><span class="valor">R$ 35</span></div>
+        <div class="item"><div><h3>Barba</h3><p>Toalha quente e navalha</p></div><span class="pontos"></span><span class="valor">R$ 25</span></div>
+        <div class="item"><div><h3>Corte + Barba</h3><p>O combo mais pedido da casa</p></div><span class="pontos"></span><span class="valor">R$ 55</span></div>
+        <div class="item"><div><h3>Pigmentação</h3><p>Barba ou cabelo</p></div><span class="pontos"></span><span class="valor">R$ 30</span></div>
+        <div class="item"><div><h3>Sobrancelha</h3><p>Na navalha</p></div><span class="pontos"></span><span class="valor">R$ 15</span></div>
+        <div class="item"><div><h3>Dia do Noivo</h3><p>Corte, barba, hidratação e drink</p></div><span class="pontos"></span><span class="valor">R$ 150</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre" id="casa">
+    <div class="wrap">
+      <div class="moldura"><div><span>Foto do salão</span></div></div>
+      <div>
+        <span class="rot">A casa</span>
+        <h2>Tradição de <em>barbeiro</em> antigo.</h2>
+        <p>Começamos com uma cadeira e uma navalha. Hoje são quatro barbeiros, o mesmo cuidado e a mesma conversa boa. Aqui ninguém sai com pressa nem com o corte errado.</p>
+        <div class="numeros">
+          <div><b>12</b><span>anos de casa</span></div>
+          <div><b>4</b><span>barbeiros</span></div>
+          <div><b>9 mil</b><span>clientes atendidos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="rot">Quem senta na cadeira</span>
+      <h2>O que dizem <em>por aí</em></h2>
+      <div class="depo">
+        <blockquote><p>Melhor degradê da cidade. Marco pelo link e nunca espero.</p><cite>Rafael · cliente desde 2019</cite></blockquote>
+        <blockquote><p>A barba com toalha quente vale cada centavo. Ambiente de primeira.</p><cite>Diego · cliente</cite></blockquote>
+        <blockquote><p>Fiz o Dia do Noivo com meus padrinhos. Experiência completa.</p><cite>Lucas · cliente</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="agendar" id="agendar">
+    <div class="wrap">
+      <span class="rot">Sem fila, sem espera</span>
+      <h2>Reserve sua <em>cadeira</em></h2>
+      <p style="color:var(--suave);max-width:46ch;margin:0 auto 2rem">Escolha o horário pelo link e receba a confirmação e o lembrete no WhatsApp.</p>
+      <a class="btn-ouro" href="../../agenda-whatsapp/index.html">Agendar pelo link</a>
+      <div class="info">
+        <div><b>Endereço</b>Rua Exemplo, 123 — Centro</div>
+        <div><b>Horário</b>Ter a Sáb · 9h às 20h</div>
+        <div><b>WhatsApp</b>(86) 0000-0000</div>
+      </div>
+    </div>
+  </section>
+  <footer>© Navalha de Ouro · negócio fictício</footer>
+
+  <div class="faixa-modelo">Modelo de site · negócio fictício <a href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20o%20modelo%20de%20site%20para%20barbearia%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um site assim →</a> <a href="../index.html">ver outros modelos</a></div>
+</body>
+</html>

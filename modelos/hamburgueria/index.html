@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brasa Burger — Hamburgueria (modelo de site)</title>
+  <meta name="description" content="Modelo de site para hamburgueria: estilo neo-brutalista, cardápio, delivery e atendimento no WhatsApp.">
+  <meta name="theme-color" content="#ff5a1f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../modelos.css">
+  <style>
+    :root { --laranja: #ff5a1f; --amarelo: #ffd23f; --creme: #fff4e0; --preto: #111; --verde: #2ec27e; --rosa: #ff8fab; --b: 3px solid var(--preto); --s: 6px 6px 0 var(--preto); }
+    body { background: var(--creme); color: var(--preto); font-family: "Space Grotesk", sans-serif; font-weight: 500; line-height: 1.55; }
+    h1, h2, h3, .marca { font-family: "Archivo Black", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .92; letter-spacing: -.01em; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+    .btn { display: inline-block; background: var(--amarelo); color: var(--preto); border: var(--b); box-shadow: var(--s); padding: .9rem 1.5rem; font-weight: 700; text-decoration: none; text-transform: uppercase; transition: transform .15s, box-shadow .15s; }
+    .btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--preto); }
+    .btn--preto { background: var(--preto); color: var(--creme); box-shadow: 6px 6px 0 var(--laranja); }
+
+    .topo { border-bottom: var(--b); background: var(--creme); position: sticky; top: 0; z-index: 10; }
+    .topo .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: .75rem; }
+    .marca { font-size: 1.5rem; text-decoration: none; color: var(--preto); }
+    .marca span { background: var(--laranja); color: #fff; padding: 0 .3rem; border: var(--b); }
+    .marca { white-space: nowrap; }
+    @media (max-width: 480px) { .marca { font-size: 1.15rem; } .aberto { font-size: .68rem !important; } }
+    .aberto { white-space: nowrap; font-size: .8rem; font-weight: 700; border: var(--b); padding: .3rem .7rem; background: var(--verde); border-radius: 999px; }
+
+    .hero { background: var(--laranja); border-bottom: var(--b); padding: 3.5rem 0 4rem; overflow: hidden; }
+    .hero .wrap { display: grid; gap: 2.5rem; align-items: center; }
+    .hero h1 { font-size: clamp(3.4rem, 13vw, 8.5rem); color: var(--creme); -webkit-text-stroke: 3px var(--preto); text-shadow: 6px 6px 0 var(--preto); }
+    .hero p { font-size: 1.2rem; max-width: 34ch; margin: 1.5rem 0 2rem; background: var(--creme); border: var(--b); padding: 1rem; box-shadow: var(--s); }
+    .burger { position: relative; width: min(100%, 400px); aspect-ratio: 1; margin: 0 auto; }
+    .burger div { position: absolute; left: 8%; right: 8%; border: var(--b); }
+    .pao-cima { top: 10%; height: 30%; background: #f4a259; border-radius: 50% 50% 12px 12px / 80% 80% 12px 12px; }
+    .pao-cima::after { content: ". . .  . ."; position: absolute; inset: 25% 0 auto; text-align: center; font-size: 2rem; letter-spacing: .4rem; color: var(--creme); font-weight: 900; }
+    .alface { top: 39%; height: 8%; background: var(--verde); border-radius: 30px; left: 4% !important; right: 4% !important; }
+    .queijo { top: 46%; height: 7%; background: var(--amarelo); clip-path: polygon(0 0, 100% 0, 100% 100%, 75% 60%, 55% 100%, 30% 55%, 0 100%); border: 0 !important; }
+    .carne { top: 52%; height: 15%; background: #5a2e1a; border-radius: 16px; }
+    .pao-baixo { top: 66%; height: 15%; background: #f4a259; border-radius: 10px 10px 28px 28px; }
+    .tag-preco { position: absolute; right: 0; top: 0; width: 110px; height: 110px; border: var(--b); border-radius: 50%; background: var(--amarelo); display: grid; place-items: center; text-align: center; font-family: "Archivo Black"; font-size: 1.5rem; line-height: 1; transform: rotate(12deg); box-shadow: var(--s); z-index: 2; }
+    .tag-preco small { display: block; font-family: "Space Grotesk"; font-size: .7rem; }
+
+    .fita { background: var(--preto); color: var(--amarelo); border-bottom: var(--b); overflow: hidden; white-space: nowrap; padding: .8rem 0; font-family: "Archivo Black"; font-size: 1.3rem; text-transform: uppercase; }
+    .fita span { display: inline-block; animation: correr 18s linear infinite; }
+    @keyframes correr { to { transform: translateX(-50%); } }
+
+    section { padding: 5rem 0; }
+    h2 { font-size: clamp(2.6rem, 8vw, 5rem); margin-bottom: 2.5rem; }
+    h2 mark { background: var(--amarelo); padding: 0 .2em; border: var(--b); }
+    .cardapio { display: grid; gap: 1.5rem; }
+    .lanche { border: var(--b); box-shadow: var(--s); background: #fff; padding: 1.5rem; display: flex; flex-direction: column; gap: .5rem; }
+    .lanche:nth-child(3n+1) { background: var(--rosa); }
+    .lanche:nth-child(3n+2) { background: var(--amarelo); }
+    .lanche h3 { font-size: 1.7rem; }
+    .lanche .preco { margin-top: auto; padding-top: 1rem; display: flex; justify-content: space-between; align-items: center; font-family: "Archivo Black"; font-size: 1.6rem; }
+    .lanche .preco span { font-family: "Space Grotesk"; font-size: .75rem; border: var(--b); padding: .15rem .5rem; background: var(--creme); text-transform: uppercase; }
+
+    .delivery { background: var(--amarelo); border-top: var(--b); border-bottom: var(--b); }
+    .passos { display: grid; gap: 1rem; counter-reset: p; }
+    .passos li { list-style: none; border: var(--b); background: var(--creme); padding: 1.25rem 1.25rem 1.25rem 4.5rem; position: relative; font-size: 1.1rem; box-shadow: var(--s); }
+    .passos li::before { counter-increment: p; content: counter(p); position: absolute; left: 1rem; top: 50%; translate: 0 -50%; width: 2.5rem; height: 2.5rem; border: var(--b); border-radius: 50%; background: var(--laranja); color: #fff; display: grid; place-items: center; font-family: "Archivo Black"; }
+    .rodape-info { display: grid; gap: 1rem; }
+    .rodape-info div { border: var(--b); padding: 1.25rem; background: #fff; }
+    .rodape-info b { display: block; font-family: "Archivo Black"; text-transform: uppercase; margin-bottom: .25rem; }
+    footer { background: var(--preto); color: var(--creme); text-align: center; padding: 2rem 0 6rem; }
+
+    @media (min-width: 820px) {
+      .hero .wrap { grid-template-columns: 1.2fr 1fr; }
+      .cardapio { grid-template-columns: repeat(3, 1fr); }
+      .lanche:first-child { grid-column: span 2; }
+      .passos, .rodape-info { grid-template-columns: repeat(3, 1fr); }
+      .passos li { padding: 4.5rem 1.25rem 1.25rem; }
+      .passos li::before { top: 1.25rem; translate: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="#"><span>Brasa</span> Burger</a>
+      <span class="aberto">● aberto hoje 18h–23h30</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Smash na brasa.</h1>
+        <p>Blend de 120 g prensado na chapa, queijo derretendo e pão brioche. Delivery em toda Teresina em ~40 min.</p>
+        <a class="btn" href="#cardapio">Ver cardápio</a>&nbsp;&nbsp;<a class="btn btn--preto" href="../../atendente-ia/index.html">Pedir no WhatsApp</a>
+      </div>
+      <div class="burger" aria-hidden="true">
+        <span class="tag-preco"><span><small>a partir de</small>R$ 24</span></span>
+        <div class="pao-cima"></div><div class="alface"></div><div class="carne"></div><div class="queijo"></div><div class="pao-baixo"></div>
+      </div>
+    </div>
+  </section>
+  <div class="fita" aria-hidden="true"><span>✦ Smash ✦ Bacon ✦ Cheddar ✦ Fritas ✦ Milkshake ✦ Delivery ✦ Smash ✦ Bacon ✦ Cheddar ✦ Fritas ✦ Milkshake ✦ Delivery&nbsp;</span></div>
+
+  <section id="cardapio">
+    <div class="wrap">
+      <h2>O <mark>cardápio</mark></h2>
+      <div class="cardapio">
+        <article class="lanche"><h3>Combo Brasa</h3><p>Brasa Clássico + fritas crocantes + refri lata. O mais pedido da casa.</p><div class="preco">R$ 36<span>campeão</span></div></article>
+        <article class="lanche"><h3>Brasa Clássico</h3><p>Smash 120 g, cheddar, picles e molho da casa.</p><div class="preco">R$ 24</div></article>
+        <article class="lanche"><h3>Brasa Bacon</h3><p>Dois smash, bacon crocante, cheddar duplo.</p><div class="preco">R$ 29</div></article>
+        <article class="lanche"><h3>Chicken Crispy</h3><p>Frango empanado, salada e maionese de alho.</p><div class="preco">R$ 26</div></article>
+        <article class="lanche"><h3>Fritas da Brasa</h3><p>Com cheddar e farofa de bacon.</p><div class="preco">R$ 18<span>dividir</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="delivery">
+    <div class="wrap">
+      <h2>Pediu, <mark>chegou</mark></h2>
+      <ol class="passos">
+        <li>Chama no WhatsApp — o atendente responde na hora, até de madrugada.</li>
+        <li>Escolhe o lanche e paga no Pix, cartão ou dinheiro.</li>
+        <li>Chega quentinho em ~40 min. Taxa a partir de R$ 5.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="rodape-info">
+        <div><b>Endereço</b>Av. Exemplo, 1000 — Centro, Teresina</div>
+        <div><b>Horário</b>Terça a domingo · 18h às 23h30</div>
+        <div><b>Pagamento</b>Pix · crédito · débito · dinheiro</div>
+      </div>
+    </div>
+  </section>
+  <footer>© Brasa Burger · negócio fictício</footer>
+
+  <div class="faixa-modelo">Modelo de site · negócio fictício <a href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20o%20modelo%20de%20site%20para%20hamburgueria%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um site assim →</a> <a href="../index.html">ver outros modelos</a></div>
+</body>
+</html>

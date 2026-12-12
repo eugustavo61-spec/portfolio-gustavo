@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto Center Rota — Oficina (modelo de site)</title>
+  <meta name="description" content="Modelo de site para oficina mecânica: estilo industrial brutalista, serviços, acompanhamento do carro e orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#1b1d1f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../modelos.css">
+  <style>
+    :root { --amarelo: #ffcc00; --grafite: #1b1d1f; --concreto: #d9d7d2; --aco: #2c2f33; --linha: #3d4146; --txt: #eceae4; }
+    body { background: var(--grafite); color: var(--txt); font-family: "Barlow", sans-serif; line-height: 1.6; }
+    h1, h2, h3 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.005em; }
+    .mono { font-family: "IBM Plex Mono", monospace; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    .btn { display: inline-block; background: var(--amarelo); color: #000; font-family: "Barlow Condensed"; font-weight: 800; font-size: 1.2rem; text-transform: uppercase; letter-spacing: .03em; padding: .9rem 1.6rem; text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%); }
+    .btn:hover { background: #fff; }
+    .zebra { height: 14px; background: repeating-linear-gradient(-45deg, var(--amarelo) 0 18px, #000 18px 36px); }
+
+    .topo { border-bottom: 1px solid var(--linha); }
+    .topo .wrap { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .marca { font-family: "Barlow Condensed"; font-weight: 800; font-size: 1.7rem; text-transform: uppercase; color: var(--txt); text-decoration: none; letter-spacing: .02em; }
+    .marca b { background: var(--amarelo); color: #000; padding: 0 .35rem; margin-right: .25rem; }
+    .topo nav { display: none; gap: 2rem; }
+    .topo nav a { color: var(--concreto); text-decoration: none; }
+
+    .hero { padding: 3rem 0 0; border-bottom: 1px solid var(--linha); }
+    .hero h1 { font-size: clamp(4rem, 17vw, 12.5rem); }
+    .hero h1 span { color: transparent; -webkit-text-stroke: 2px var(--amarelo); }
+    .hero__base { display: grid; gap: 1.5rem; margin-top: 2rem; padding-bottom: 3rem; }
+    .hero__base p { font-size: 1.15rem; max-width: 42ch; color: var(--concreto); }
+    .ficha { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linha); }
+    .ficha div { padding: 1.25rem 1rem 1.25rem 0; border-right: 1px solid var(--linha); }
+    .ficha div:last-child { border-right: 0; }
+    .ficha b { display: block; font-family: "Barlow Condensed"; font-size: clamp(2rem, 6vw, 3.4rem); color: var(--amarelo); line-height: 1; }
+
+    section { padding: 5rem 0; }
+    .sec-cab { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; border-bottom: 3px solid var(--amarelo); padding-bottom: 1rem; margin-bottom: 0; }
+    h2 { font-size: clamp(2.8rem, 8vw, 5.5rem); }
+    .servicos { list-style: none; }
+    .servicos li { display: grid; grid-template-columns: 3.5rem 1fr; gap: .25rem 1rem; padding: 1.4rem 0; border-bottom: 1px solid var(--linha); transition: background .2s, padding .2s; }
+    .servicos li:hover { background: var(--aco); padding-left: 1rem; }
+    .servicos .mono { color: var(--amarelo); padding-top: .35rem; grid-row: span 2; }
+    .servicos h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .servicos p { color: #a7a6a0; grid-column: 2; }
+
+    .acompanhe { background: var(--concreto); color: #111; }
+    .acompanhe .wrap { display: grid; gap: 2.5rem; align-items: center; }
+    .acompanhe h2 { color: #111; margin-bottom: 1.25rem; }
+    .acompanhe p { font-size: 1.1rem; max-width: 46ch; margin-bottom: 1.75rem; }
+    .os { background: var(--grafite); color: var(--txt); padding: 1.5rem; box-shadow: 12px 12px 0 var(--amarelo); }
+    .os__topo { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--linha); padding-bottom: .75rem; margin-bottom: 1rem; }
+    .os h3 { font-size: 1.8rem; margin-bottom: .25rem; }
+    .etapas { list-style: none; display: grid; gap: .5rem; margin-top: 1rem; }
+    .etapas li { display: flex; justify-content: space-between; padding: .55rem .75rem; background: var(--aco); font-weight: 500; }
+    .etapas li.ok { border-left: 4px solid #3ecf6e; }
+    .etapas li.agora { border-left: 4px solid var(--amarelo); background: #3a3a2a; }
+    .etapas li span { font-family: "IBM Plex Mono"; font-size: .75rem; color: #a7a6a0; }
+
+    .contato .wrap { display: grid; gap: 2rem; }
+    .contato dl { display: grid; gap: 1.25rem; }
+    .contato dt { color: var(--amarelo); }
+    .contato dd { font-family: "Barlow Condensed"; font-size: 1.8rem; font-weight: 600; text-transform: uppercase; line-height: 1.1; }
+    footer { border-top: 1px solid var(--linha); padding: 2rem 0 6rem; color: #8c8b86; font-size: .85rem; }
+
+    @media (min-width: 820px) {
+      .topo nav { display: flex; }
+      .hero__base { grid-template-columns: 1fr auto; align-items: end; }
+      .servicos { columns: 2; column-gap: 3rem; }
+      .servicos li { break-inside: avoid; }
+      .acompanhe .wrap { grid-template-columns: 1.1fr 1fr; gap: 5rem; }
+      .contato .wrap { grid-template-columns: 1.3fr 1fr; align-items: end; }
+    }
+  </style>
+</head>
+<body>
+  <div class="zebra"></div>
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="#"><b>ROTA</b>Auto Center</a>
+      <nav class="mono"><a href="#servicos">Serviços</a><a href="#acompanhe">Acompanhe</a><a href="#contato">Contato</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="mono" style="color:var(--amarelo);margin-bottom:1rem">Mecânica · funilaria · pintura — Teresina/PI</p>
+      <h1>Seu carro<br><span>no prazo.</span></h1>
+      <div class="hero__base">
+        <p>Orçamento na hora, peça com garantia e você acompanha cada etapa do serviço pelo celular. Sem surpresa na entrega.</p>
+        <a class="btn" href="#contato">Pedir orçamento</a>
+      </div>
+      <div class="ficha">
+        <div><b>15</b><span class="mono">anos de oficina</span></div>
+        <div><b>6</b><span class="mono">boxes</span></div>
+        <div><b>90d</b><span class="mono">de garantia</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-cab"><h2>Serviços</h2><span class="mono">orçamento sem compromisso</span></div>
+      <ul class="servicos">
+        <li><span class="mono">01</span><h3>Mecânica geral</h3><p>Motor, câmbio, embreagem e suspensão.</p></li>
+        <li><span class="mono">02</span><h3>Funilaria</h3><p>Desamassar, alinhar e recuperar lataria.</p></li>
+        <li><span class="mono">03</span><h3>Pintura</h3><p>Cabine de pintura e cor no tom original.</p></li>
+        <li><span class="mono">04</span><h3>Polimento</h3><p>Polimento técnico e cristalização.</p></li>
+        <li><span class="mono">05</span><h3>Revisão</h3><p>Óleo, filtros, freios e check-up completo.</p></li>
+        <li><span class="mono">06</span><h3>Elétrica</h3><p>Bateria, alternador e injeção eletrônica.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="acompanhe" id="acompanhe">
+    <div class="wrap">
+      <div>
+        <p class="mono" style="margin-bottom:1rem">Transparência total</p>
+        <h2>Acompanhe o serviço.</h2>
+        <p>Cada carro tem uma ficha com as etapas. Você recebe atualização quando o serviço avança e sabe a data certa da entrega.</p>
+        <a class="btn" href="../../oficina-app/index.html">Ver o app da oficina</a>
+      </div>
+      <div class="os" aria-label="Exemplo de ficha de serviço">
+        <div class="os__topo"><span class="mono">OS #2481</span><span class="mono" style="color:var(--amarelo)">entrega: amanhã</span></div>
+        <h3>Compass Cinza</h3>
+        <span style="color:#a7a6a0">Para-lama e farol</span>
+        <ol class="etapas">
+          <li class="ok">Desmontagem <span>feito</span></li>
+          <li class="ok">Funilaria <span>feito</span></li>
+          <li class="agora">Pintura <span>em andamento</span></li>
+          <li>Montagem <span>aguardando</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="wrap">
+      <div><h2>Traga seu carro.</h2><p class="mono" style="margin-top:1rem">Orçamento em até 30 min</p></div>
+      <dl>
+        <div><dt class="mono">Endereço</dt><dd>Av. Exemplo, 2000 — Distrito Industrial</dd></div>
+        <div><dt class="mono">Horário</dt><dd>Seg a Sex 7h30–18h · Sáb 8h–12h</dd></div>
+        <div><dt class="mono">WhatsApp</dt><dd>(86) 0000-0000</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="zebra"></div>
+  <footer><div class="wrap">© Auto Center Rota · negócio fictício</div></footer>
+
+  <div class="faixa-modelo">Modelo de site · negócio fictício <a href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20o%20modelo%20de%20site%20para%20oficina%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um site assim →</a> <a href="../index.html">ver outros modelos</a></div>
+</body>
+</html>

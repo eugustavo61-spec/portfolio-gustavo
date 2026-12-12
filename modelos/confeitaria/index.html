@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doce Sabor — Confeitaria (modelo de site)</title>
+  <meta name="description" content="Modelo de site para confeitaria: estilo orgânico e editorial, vitrine de bolos e encomendas pelo WhatsApp.">
+  <meta name="theme-color" content="#f6efe6">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../modelos.css">
+  <style>
+    :root { --creme: #f6efe6; --rosa: #e8a5a0; --rosa-esc: #b2565a; --cacau: #4a2c24; --salvia: #a8b89a; --papel: #fffaf3; }
+    body { background: var(--creme); color: var(--cacau); font-family: "Nunito Sans", sans-serif; line-height: 1.7; }
+    h1, h2, h3 { font-family: "Fraunces", serif; font-weight: 400; line-height: 1.02; letter-spacing: -.02em; }
+    em { font-style: italic; color: var(--rosa-esc); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    .btn { display: inline-block; background: var(--cacau); color: var(--papel); text-decoration: none; padding: .95rem 1.8rem; border-radius: 999px; font-weight: 700; transition: background .25s; }
+    .btn:hover { background: var(--rosa-esc); }
+    .btn--claro { background: transparent; color: var(--cacau); border: 1.5px solid var(--cacau); }
+    .btn--claro:hover { background: var(--cacau); color: var(--papel); }
+
+    .topo .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .marca { font-family: "Fraunces", serif; font-size: 1.6rem; font-style: italic; text-decoration: none; color: var(--cacau); }
+    .topo nav { display: none; gap: 2rem; }
+    .topo nav a { text-decoration: none; color: var(--cacau); font-weight: 600; font-size: .95rem; }
+
+    .hero { padding: 2rem 0 5rem; }
+    .hero .wrap { display: grid; gap: 3rem; align-items: center; }
+    .edicao { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--rosa-esc); margin-bottom: 1.25rem; }
+    .hero h1 { font-size: clamp(3rem, 9vw, 6.4rem); }
+    .hero p { font-size: 1.15rem; max-width: 40ch; margin: 1.5rem 0 2rem; }
+    .hero .acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .bolo { position: relative; aspect-ratio: 1; max-width: 460px; margin: 0 auto; width: 100%; }
+    .blob { position: absolute; inset: 0; background: var(--rosa); border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%; }
+    .blob--2 { inset: 12% -4% -6% 14%; background: var(--salvia); border-radius: 44% 56% 38% 62% / 60% 40% 60% 40%; opacity: .55; z-index: -1; }
+    .fatia { position: absolute; inset: 22% 18% 18%; }
+    .fatia svg { width: 100%; height: 100%; }
+    .carimbo { position: absolute; right: 2%; bottom: 6%; background: var(--papel); border-radius: 50%; width: 112px; height: 112px; display: grid; place-items: center; text-align: center; font-family: "Fraunces"; font-style: italic; font-size: 1rem; line-height: 1.15; box-shadow: 0 10px 30px rgba(74,44,36,.15); rotate: -10deg; }
+
+    section { padding: 5rem 0; }
+    .sec-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2.5rem; border-bottom: 1px solid rgba(74,44,36,.2); padding-bottom: 1.25rem; }
+    h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+    .sec-topo p { max-width: 36ch; }
+    .vitrine { display: grid; gap: 1.5rem; }
+    .doce { background: var(--papel); border-radius: 28px; padding: 1rem 1rem 1.5rem; }
+    .doce__img { aspect-ratio: 4/3; border-radius: 20px; margin-bottom: 1.1rem; display: grid; place-items: center; font-family: "Fraunces"; font-style: italic; font-size: 1.1rem; }
+    .doce:nth-child(1) .doce__img { background: radial-gradient(circle at 50% 60%, #6b3e31 0 32%, #f1d7c8 33%); color: var(--papel); }
+    .doce:nth-child(2) .doce__img { background: radial-gradient(circle at 50% 60%, #e8a5a0 0 32%, #fbe9e4 33%); }
+    .doce:nth-child(3) .doce__img { background: radial-gradient(circle at 50% 60%, #f0c96a 0 32%, #f8efd9 33%); }
+    .doce h3 { font-size: 1.5rem; padding: 0 .5rem; }
+    .doce p { padding: 0 .5rem; font-size: .95rem; opacity: .85; }
+    .doce b { display: block; padding: .6rem .5rem 0; font-family: "Fraunces"; font-size: 1.3rem; color: var(--rosa-esc); font-weight: 600; }
+
+    .citacao { background: var(--cacau); color: var(--creme); text-align: center; border-radius: 40px; margin: 0 1rem; }
+    .citacao blockquote { font-family: "Fraunces", serif; font-size: clamp(1.7rem, 4.5vw, 3rem); line-height: 1.2; max-width: 24ch; margin: 0 auto 1.5rem; }
+    .citacao blockquote em { color: var(--rosa); }
+    .citacao cite { font-style: normal; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+
+    .encomenda .wrap { display: grid; gap: 2.5rem; }
+    .passos { list-style: none; display: grid; gap: 1.25rem; }
+    .passos li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; }
+    .passos span { font-family: "Fraunces"; font-style: italic; font-size: 2.2rem; line-height: 1; color: var(--rosa-esc); }
+    .passos strong { display: block; font-size: 1.1rem; }
+    .cartao { background: var(--papel); border-radius: 28px; padding: 2rem; align-self: start; }
+    .cartao dl { display: grid; gap: 1rem; margin-bottom: 1.75rem; }
+    .cartao dt { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--rosa-esc); }
+    .cartao dd { font-family: "Fraunces"; font-size: 1.25rem; }
+    footer { text-align: center; padding: 2rem 0 6rem; font-size: .85rem; opacity: .75; }
+
+    @media (min-width: 820px) {
+      .topo nav { display: flex; }
+      .hero .wrap { grid-template-columns: 1.15fr 1fr; }
+      .vitrine { grid-template-columns: repeat(3, 1fr); }
+      .doce:nth-child(2) { translate: 0 2.5rem; }
+      .citacao { margin: 0 2rem; }
+      .encomenda .wrap { grid-template-columns: 1.2fr 1fr; gap: 5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap">
+      <a class="marca" href="#">Doce Sabor</a>
+      <nav><a href="#vitrine">Vitrine</a><a href="#encomendas">Encomendas</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="edicao">Confeitaria artesanal · Teresina</p>
+        <h1>Bolos feitos com <em>tempo</em> e carinho.</h1>
+        <p>Receitas de família, ingredientes de verdade e massa fresca todo dia. Fatias na vitrine e bolos inteiros sob encomenda.</p>
+        <div class="acoes"><a class="btn" href="#encomendas">Encomendar um bolo</a><a class="btn btn--claro" href="#vitrine">Ver a vitrine</a></div>
+      </div>
+      <div class="bolo" aria-hidden="true">
+        <div class="blob"></div><div class="blob blob--2"></div>
+        <div class="fatia">
+          <svg viewBox="0 0 200 160"><path d="M20 70 L180 40 L180 120 L20 140 Z" fill="#6b3e31"/><path d="M20 70 L180 40 L180 58 L20 92 Z" fill="#fffaf3"/><path d="M20 105 L180 80 L180 90 L20 116 Z" fill="#fffaf3"/><path d="M20 70 Q30 52 60 58 Q90 40 120 48 Q150 30 180 40 L20 70Z" fill="#fffaf3"/><circle cx="150" cy="32" r="12" fill="#b2565a"/><path d="M150 20 q4 -10 12 -12" stroke="#5c7a4a" stroke-width="3" fill="none"/></svg>
+        </div>
+        <div class="carimbo">feito<br>hoje<br>de manhã</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vitrine">
+    <div class="wrap">
+      <div class="sec-topo"><h2>Na <em>vitrine</em> hoje</h2><p>Atualizada toda manhã. O que acabar, só amanhã.</p></div>
+      <div class="vitrine">
+        <article class="doce"><div class="doce__img">chocolate</div><h3>Bolo de chocolate belga</h3><p>Massa úmida, ganache meio amargo.</p><b>R$ 9,90 a fatia</b></article>
+        <article class="doce"><div class="doce__img">red velvet</div><h3>Red velvet</h3><p>Com cream cheese e frutas vermelhas.</p><b>R$ 11,90 a fatia</b></article>
+        <article class="doce"><div class="doce__img">cenoura</div><h3>Cenoura com brigadeiro</h3><p>O clássico da vó, cobertura generosa.</p><b>R$ 8,90 a fatia</b></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="citacao">
+    <div class="wrap">
+      <blockquote>“Encomendei o bolo do aniversário da minha filha e <em>todo mundo</em> pediu o contato.”</blockquote>
+      <cite>Camila · cliente</cite>
+    </div>
+  </section>
+
+  <section class="encomenda" id="encomendas">
+    <div class="wrap">
+      <div>
+        <h2 style="margin-bottom:2rem">Encomendas em <em>3 passos</em></h2>
+        <ol class="passos">
+          <li><span>1</span><div><strong>Escolha sabor e tamanho</strong>De 10 a 40 fatias, com ou sem decoração.</div></li>
+          <li><span>2</span><div><strong>Mande no WhatsApp</strong>Com a data da festa — pedimos 48 h de antecedência.</div></li>
+          <li><span>3</span><div><strong>Retire ou receba</strong>Entregamos em Teresina com a caixa já pronta pra presente.</div></li>
+        </ol>
+      </div>
+      <div class="cartao">
+        <dl>
+          <div><dt>Horário</dt><dd>Seg a Sáb, 8h às 19h</dd></div>
+          <div><dt>Endereço</dt><dd>Rua Exemplo, 45 — Jóquei</dd></div>
+          <div><dt>Bolo inteiro</dt><dd>a partir de R$ 89</dd></div>
+        </dl>
+        <a class="btn" href="#encomendas">Encomendar no WhatsApp</a>
+        <p style="margin-top:1.25rem;font-size:.85rem">A vitrine deste site se atualiza por uma planilha. <a href="../../site-planilha/index.html" style="color:var(--rosa-esc);font-weight:700">Ver como funciona →</a></p>
+      </div>
+    </div>
+  </section>
+  <footer>© Doce Sabor · negócio fictício</footer>
+
+  <div class="faixa-modelo">Modelo de site · negócio fictício <a href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20o%20modelo%20de%20site%20para%20confeitaria%20e%20quero%20um%20assim." target="_blank" rel="noopener">Quero um site assim →</a> <a href="../index.html">ver outros modelos</a></div>
+</body>
+</html>
