@@ -43,38 +43,26 @@ function iniciarRevelar() {
   });
 }
 
-// Celular do topo inclina levemente acompanhando o mouse.
-function iniciarInclinacao() {
-  const palco = document.getElementById('palco');
-  if (!palco || window.matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return;
-  const cel = palco.querySelector('.celular-3d');
-  window.addEventListener('pointermove', e => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    cel.style.setProperty('--ry', (-14 + x * 22).toFixed(1) + 'deg');
-    cel.style.setProperty('--rx', (8 - y * 14).toFixed(1) + 'deg');
-  }, { passive: true });
-}
-
-// Vídeo do celular girando (WebM transparente). Sem suporte, fica o celular em CSS.
-// Quem pede menos movimento vê o giro mais lento, como na chuva.
-function iniciarVideoCelular() {
-  const palco = document.getElementById('palco');
-  const video = palco && palco.querySelector('.celular-video');
-  if (!video) return;
-  const suave = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  palco.dataset.modo = suave ? 'suave' : 'normal';
-  const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent); // Safari não mostra a transparência
-  if (safari || !video.canPlayType('video/webm; codecs="vp9"')) return;
-  video.addEventListener('playing', () => palco.classList.add('com-video'), { once: true });
-  video.addEventListener('loadedmetadata', () => { if (suave) video.playbackRate = .5; });
-  window.addEventListener('load', () => { video.src = video.dataset.src; video.play().catch(() => {}); });
-  new IntersectionObserver(([e]) => { if (!video.src) return; e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(palco);
+// Fluxo do topo: a cada ciclo da animação troca o cenário (agenda → relatório → notas).
+const CENARIOS = [
+  { tagEntrada: 'WhatsApp · cliente', entrada: 'Oi! Tem horário sexta às 10h?', l1: '> lendo a mensagem', l2: '> checando a agenda', l3: '> reservando o horário', saida: '✓ Agendado: sex 10:00', extra: 'Lembrete automático 1 dia antes' },
+  { tagEntrada: 'Planilha · segunda 08:00', entrada: 'vendas_semana.csv · 37 linhas', l1: '> somando as vendas', l2: '> achando o campeão', l3: '> montando o gráfico', saida: '✓ Relatório no WhatsApp', extra: 'Faturamento, ticket médio e campeão' },
+  { tagEntrada: 'E-mail · fornecedor', entrada: '3 notas fiscais (PDF e XML)', l1: '> lendo CNPJ e valores', l2: '> organizando as colunas', l3: '> gerando a planilha', saida: '✓ notas.csv pronta', extra: 'Sem digitar uma linha' },
+];
+function iniciarFluxo() {
+  const fluxo = document.getElementById('fluxo');
+  if (!fluxo) return;
+  const campos = fluxo.querySelectorAll('[data-k]');
+  let i = 0;
+  fluxo.querySelector('.no--entrada').addEventListener('animationiteration', () => {
+    i = (i + 1) % CENARIOS.length;
+    campos.forEach(el => { el.textContent = CENARIOS[i][el.dataset.k]; });
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  iniciarFluxo();
   iniciarRevelar();
-  iniciarVideoCelular();
-  iniciarInclinacao();
   const canvas = document.getElementById('chuva');
   if (canvas) iniciarChuva(canvas);
 
