@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts automáticos no Instagram e Facebook — gustavo.dev</title>
+  <meta name="description" content="Programe os posts da semana de uma vez. No horário marcado, o sistema publica no Instagram e no Facebook pela API oficial da Meta.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Posts automáticos no Instagram e Facebook — gustavo.dev">
+  <meta property="og:description" content="Programe os posts da semana de uma vez. No horário marcado, o sistema publica no Instagram e no Facebook pela API oficial da Meta.">
+  <meta property="og:url" content="https://eugustavo61-spec.github.io/portfolio-gustavo/posts-automaticos/">
+  <meta property="og:image" content="https://eugustavo61-spec.github.io/portfolio-gustavo/img/og.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="theme-color" content="#0c0c0a">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .painel { display: grid; gap: 2rem; }
+    .painel > * { min-width: 0; }
+    .painel h3 { font-size: 1.15rem; margin-bottom: 1rem; }
+    .form { display: grid; gap: 1.1rem; align-content: start; }
+    .form label.rot, .form legend { display: block; font-size: .85rem; color: var(--texto-suave); margin-bottom: .4rem; }
+    .form fieldset { border: 0; padding: 0; }
+    .form input[type=datetime-local] { color-scheme: dark; }
+    .form .erro:empty { display: none; }
+    .form .btn { justify-content: center; text-align: center; }
+    .opcoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .opcoes label { border: 1px solid var(--borda); border-radius: 999px; padding: .5rem 1rem; font-size: .9rem; cursor: pointer; }
+    .opcoes label:has(:checked) { border-color: var(--acento); color: var(--acento); }
+    .opcoes label:has(:focus-visible) { outline: 2px solid var(--acento); outline-offset: 2px; }
+    .opcoes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .opcoes label { position: relative; }
+    .arte { aspect-ratio: 1; container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; padding: 8%; overflow: hidden; font-family: var(--titulo); }
+    .arte span, .arte i { font-style: normal; font-size: 6cqw; font-weight: 500; }
+    .arte b { font-size: 16cqw; line-height: .9; letter-spacing: -.04em; font-weight: 800; }
+    .arte--novidade { background: #f2b233; color: #3a1d08; }
+    .arte--promo { background: #d8412f; color: #fff1dc; }
+    .arte--aviso { background: #f6e7d3; color: #7a2a1c; }
+    .fila { list-style: none; }
+    .fila li { display: grid; grid-template-columns: 60px 1fr auto; gap: .9rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--linha); transition: opacity .3s; }
+    .fila .arte { width: 60px; border-radius: 8px; }
+    .fila .arte * { display: none; }
+    .fila__texto { min-width: 0; }
+    .fila__texto p { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fila__texto small { color: var(--texto-suave); }
+    .fila__status { font-size: .8rem; color: #ffd166; }
+    .fila .publicado .fila__status { color: var(--acento); }
+    .fila .publicado .fila__texto { opacity: .6; }
+    .log { font-family: var(--mono); font-size: .85rem; color: var(--texto-suave); margin: 1.25rem 0; white-space: pre-line; }
+    .log:empty { display: none; }
+    .saida { display: grid; gap: 1.25rem; align-items: start; }
+    .pub { border-radius: 12px; overflow: hidden; max-width: 360px; width: 100%; font-size: .92rem; }
+    .pub--instagram { background: #000; color: #f5f5f5; border: 1px solid #262626; }
+    .pub--facebook { background: #242526; color: #e4e6eb; border: 1px solid #3a3b3c; }
+    .pub__topo { display: flex; align-items: center; gap: .65rem; padding: .75rem .9rem; line-height: 1.25; }
+    .pub__topo small { display: block; color: #a8a8a8; }
+    .pub__avatar { width: 36px; height: 36px; border-radius: 50%; background: #f2b233; color: #3a1d08; display: grid; place-items: center; font-weight: 700; }
+    .pub__legenda { padding: .75rem .9rem; overflow-wrap: anywhere; }
+    #rodar:disabled { opacity: .55; cursor: default; }
+    @media (min-width: 700px) { .saida { grid-template-columns: repeat(2, minmax(0, 360px)); } }
+    @media (min-width: 900px) { .painel { grid-template-columns: 1fr 1.25fr; gap: 3rem; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a class="nav__logo" href="../index.html"><span>&gt;</span> gustavo.dev</a>
+      <a class="voltar" href="../index.html#produtos">← produtos</a>
+    </div>
+  </nav>
+
+  <header class="hero hero--produto">
+    <div class="container">
+      <p class="prompt">python posts_automaticos.py --publicar</p>
+      <h1>Posts automáticos no Instagram e no Facebook</h1>
+      <p class="dor">Você lembra de postar no meio do atendimento, ou nem lembra. O perfil fica parado e o cliente acha que fechou.</p>
+      <p class="sub">Você programa os posts da semana de uma vez. No dia e na hora marcados, o sistema publica nas duas redes pela API oficial da Meta.</p>
+      <span class="tag">DEMO</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="secao">
+      <div class="container">
+        <h2>como funciona</h2>
+        <ol class="passos">
+          <li><strong>Você monta a fila</strong><br>Arte, legenda, data e hora. Pode ser numa planilha ou numa tela como a da demo.</li>
+          <li><strong>O sistema espera a hora</strong><br>Roda na nuvem: não precisa deixar computador nem celular ligado.</li>
+          <li><strong>Publica nas duas redes</strong><br>Ajusta a legenda de cada uma e avisa você se algum post falhar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>teste agora</h2>
+        <div class="demo">
+          <p class="aviso-demo">Demonstração com dados fictícios</p>
+          <div class="painel">
+            <form class="form" id="form" novalidate>
+              <h3 style="margin:0">Agendar um post</h3>
+              <fieldset><legend>Arte</legend>
+                <div class="opcoes">
+                  <label><input type="radio" name="arte" value="novidade" checked>Novidade</label>
+                  <label><input type="radio" name="arte" value="promo">Promoção</label>
+                  <label><input type="radio" name="arte" value="aviso">Aviso</label>
+                </div>
+              </fieldset>
+              <div><label class="rot" for="texto">Legenda</label><textarea class="campo" id="texto" rows="3" maxlength="300" placeholder="Ex.: Saiu fornada nova de brownie"></textarea></div>
+              <fieldset><legend>Publicar em</legend>
+                <div class="opcoes">
+                  <label><input type="checkbox" name="rede" value="instagram" checked>Instagram</label>
+                  <label><input type="checkbox" name="rede" value="facebook" checked>Facebook</label>
+                </div>
+              </fieldset>
+              <div><label class="rot" for="quando">Data e hora</label><input class="campo" id="quando" type="datetime-local"></div>
+              <p class="erro" id="erro" role="alert"></p>
+              <button class="btn btn--ghost" type="submit">Agendar post</button>
+            </form>
+            <div>
+              <h3>Fila de posts</h3>
+              <ul class="fila" id="fila"></ul>
+              <button class="btn cta" id="rodar" type="button">Publicar</button>
+            </div>
+          </div>
+          <div class="log" id="log" aria-live="polite"></div>
+          <div class="saida" id="saida"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <h2>o que você ganha</h2>
+        <ul class="beneficios">
+          <li>Perfil ativo mesmo na semana mais corrida.</li>
+          <li>Uma hora por semana para programar tudo, em vez de parar todo dia.</li>
+          <li>Um cadastro só para as duas redes.</li>
+          <li>API oficial da Meta: você não passa sua senha para ninguém.</li>
+        </ul>
+        <p class="suave" style="margin-top:1.5rem;max-width:62ch">Para funcionar, o Instagram precisa ser conta profissional (gratuita) e o Facebook precisa ser uma Página, não um perfil pessoal. Eu ajudo a configurar.</p>
+        <a class="btn cta" href="https://wa.me/5586981898188?text=Ol%C3%A1%20Gustavo%2C%20vi%20a%20demo%20de%20posts%20autom%C3%A1ticos%20no%20Instagram%20e%20Facebook%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Quero automatizar meus posts →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <ul class="contatos">
+        <li><a href="../index.html#produtos">← ver outros produtos</a></li>
+        <li><a href="mailto:eugustavo61@gmail.com">eugustavo61@gmail.com</a></li>
+        <li><a href="https://wa.me/5586981898188" target="_blank" rel="noopener">(86) 98189-8188</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="logica.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

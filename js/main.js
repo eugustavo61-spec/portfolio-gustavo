@@ -43,11 +43,12 @@ function iniciarRevelar() {
   });
 }
 
-// Fluxo do topo: a cada ciclo da animação troca o cenário (agenda → relatório → notas).
+// Fluxo do topo: a cada ciclo da animação troca o cenário (agenda → relatório → notas → posts).
 const CENARIOS = [
   { tagEntrada: 'WhatsApp · cliente', entrada: 'Oi! Tem horário sexta às 10h?', l1: '> lendo a mensagem', l2: '> checando a agenda', l3: '> reservando o horário', saida: '✓ Agendado: sex 10:00', extra: 'Lembrete automático 1 dia antes' },
   { tagEntrada: 'Planilha · segunda 08:00', entrada: 'vendas_semana.csv · 37 linhas', l1: '> somando as vendas', l2: '> achando o campeão', l3: '> montando o gráfico', saida: '✓ Relatório no WhatsApp', extra: 'Faturamento, ticket médio e campeão' },
   { tagEntrada: 'E-mail · fornecedor', entrada: '3 notas fiscais (PDF e XML)', l1: '> lendo CNPJ e valores', l2: '> organizando as colunas', l3: '> gerando a planilha', saida: '✓ notas.csv pronta', extra: 'Sem digitar uma linha' },
+  { tagEntrada: 'Fila de posts · 18:00', entrada: 'Promoção de sexta: leve 3, pague 2', l1: '> abrindo a arte', l2: '> ajustando a legenda', l3: '> enviando para a API', saida: '✓ Post publicado', extra: 'Instagram e Facebook, na hora marcada' },
 ];
 function iniciarFluxo() {
   const fluxo = document.getElementById('fluxo');

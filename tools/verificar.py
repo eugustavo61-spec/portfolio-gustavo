@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 PRINTS = RAIZ / "tools" / "prints"
-PAGINAS = ["", "oficina-app/", "site-planilha/", "agenda-whatsapp/", "atendente-ia/", "relatorio-vendas/", "leitor-notas/"]
+PAGINAS = ["", "oficina-app/", "site-planilha/", "agenda-whatsapp/", "atendente-ia/", "relatorio-vendas/", "leitor-notas/", "posts-automaticos/"]
 TELAS = {"375": (375, 812), "1366": (1366, 768)}
 URL_BASE = "https://eugustavo61-spec.github.io/portfolio-gustavo/"
 AVISOS = {
@@ -24,6 +24,7 @@ AVISOS = {
     "atendente-ia/": "Demonstração com dados fictícios",
     "relatorio-vendas/": "Demonstração com dados fictícios",
     "leitor-notas/": "Demonstração com dados fictícios",
+    "posts-automaticos/": "Demonstração com dados fictícios",
 }
 META = """() => {
   const q = s => document.querySelector(s);
@@ -93,6 +94,16 @@ def checar_interacoes(nav, base):
     textos = pg.locator("#msgs .balao--eu").all_text_contents()
     if "qual o cardapio" not in textos and pg.input_value("#entrada") != "qual o cardapio":
         falhas.append("atendente: mensagem digitada durante 'digitando...' sumiu")
+    # posts: agendar, publicar e não interpretar HTML digitado na legenda
+    pg.goto(base + "posts-automaticos/")
+    pg.fill("#texto", "<b>teste</b> https://x.com/a")
+    pg.evaluate("() => { const d = new Date(Date.now() + 36e5), z = n => String(n).padStart(2, '0'); document.querySelector('#quando').value = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; }")
+    pg.click("#form button[type=submit]")
+    pg.click("#rodar")
+    pg.wait_for_selector(".pub--facebook", timeout=5000)
+    legendas = pg.locator(".pub__legenda").all_text_contents()
+    if legendas != ["<b>teste</b> link na bio", "<b>teste</b> https://x.com/a"]:
+        falhas.append(f"posts: legendas erradas: {legendas}")
     pg.close()
     return falhas
 
