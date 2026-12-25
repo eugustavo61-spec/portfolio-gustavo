@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f172a">
+<title>App da oficina (demonstração)</title>
+<style>
+:root{--fundo:#0f172a;--card:#1e293b;--linha:#3b4a61;--txt:#e8eef7;--fraco:#a3b1c6;--azul:#2563eb;--azul-c:#93c5fd;--verde:#22c55e;--verde-c:#86efac;--verm:#fca5a5;--amar:#fcd34d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fundo);color:var(--txt);font:16px/1.45 "Segoe UI",Roboto,system-ui,sans-serif}
+.app{max-width:480px;margin:0 auto;padding:0 16px 40px}
+.aviso{background:#facc15;color:#1c1917;text-align:center;font-size:.8rem;font-weight:600;padding:6px 12px}
+h1{font-size:1.4rem;line-height:1.2;overflow-wrap:anywhere}h2{font-size:1.1rem}h3{font-size:1rem;margin:22px 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:600;background:#334155}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--azul-c);outline-offset:2px}
+.ok{background:var(--verde);color:#052e16}.azul{background:var(--azul);color:#fff}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0}
+.topo h1:focus{outline:0}
+.fraco{color:var(--fraco);font-size:.87rem}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:12px}
+.saldo b{display:block;font-size:1.9rem;font-variant-numeric:tabular-nums}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu button{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px;text-align:left;min-height:104px;display:flex;flex-direction:column;gap:3px}
+.menu svg{width:24px;height:24px;stroke:var(--azul-c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu small{font-weight:400;color:var(--fraco)}.menu small.alerta{color:var(--verm)}
+.largo{width:100%;margin-top:12px;min-height:52px}
+.linha{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.linha+.linha{margin-top:7px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{border-top:1px solid var(--linha);padding-top:8px;font-weight:700}
+.atrasado{color:var(--verm)}.hoje{color:#fdba74}.amanha{color:var(--amar)}.pronto{color:var(--verde-c)}.normal{color:var(--fraco)}
+.prazo{font-weight:600;font-size:.9rem}
+.serv{background:var(--fundo);border-radius:8px;padding:7px 10px;margin:8px 0;font-size:.93rem;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:.78rem;border:1px solid #64748b;border-radius:99px;padding:2px 9px}
+.feita{background:#14532d;border-color:var(--verde);color:#dcfce7}.agora{background:#1e3a8a;border-color:#60a5fa;color:#dbeafe}
+label{display:block;margin-bottom:12px;font-size:.88rem;color:var(--fraco)}
+input,select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px;background:var(--card);border:1px solid #64748b;border-radius:9px;color:var(--txt);color-scheme:dark}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+fieldset{border:1px solid var(--linha);border-radius:10px;padding:10px;margin-bottom:12px}
+fieldset label{display:flex;align-items:center;gap:9px;margin:0;min-height:38px;color:var(--txt)}
+fieldset input{width:20px;min-height:20px;height:20px;margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#064e3b;border-radius:12px;padding:14px;margin-bottom:10px}
+.status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#f8fafc;color:#0f172a;padding:10px 16px;border-radius:10px;font-weight:600;width:max-content;max-width:90vw}
+.status:empty{display:none}
+</style>
+</head>
+<body>
+<div class="aviso">Demonstração: todos os dados são fictícios</div>
+<main class="app" id="app"></main>
+<div class="status" id="status" role="status"></div>
+<script>
+// Para personalizar: demo-oficina.html?oficina=Nome%20da%20Oficina
+const OFICINA = (new URLSearchParams(location.search).get('oficina') || 'Oficina Modelo').slice(0, 50);
+const FASES = ['Desmontagem','Funilaria','Preparação','Pintura','Montagem','Polimento','Entrega'];
+const EQUIPE = {Desmontagem:'Marcos',Funilaria:'Paulo','Preparação':'Rafa',Pintura:'Tiago',Montagem:'Marcos',Polimento:'Rafa',Entrega:'Sócio 1'};
+const TAXAS = {Pix:0,Dinheiro:0,'Débito':1.5,'Crédito':3.5}; // percentuais de exemplo
+const p2 = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const dia = n => { const d = new Date(); d.setDate(d.getDate()+n); return iso(d); };
+const br = s => s.slice(8,10)+'/'+s.slice(5,7);
+const rs = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cent = v => Math.round(v*100)/100;
+let E, tela;
+
+function inicial(){
+  const f = (...i) => i.map(x => FASES[x]);
+  return {
+    saldo0: 4200,
+    carros: [
+      {id:1,nome:'Gol Prata',serv:'Polimento e cristalização',origem:'Particular',socio:'Sócio 1',valor:650,entrega:dia(-1),fases:f(5,6),feitas:0},
+      {id:2,nome:'Compass Cinza',serv:'Para-lama e farol',origem:'Particular',socio:'Sócio 2',valor:2400,entrega:dia(0),fases:f(0,1,3,4,6),feitas:4},
+      {id:3,nome:'HB20 Branco',serv:'Porta traseira amassada',origem:'Locadora',socio:'Sócio 1',valor:1180,entrega:dia(1),fases:f(1,3,4,6),feitas:1},
+      {id:4,nome:'Onix Preto',serv:'Para-choque dianteiro',origem:'Locadora',socio:'Sócio 1',valor:890,entrega:dia(3),fases:f(0,2,3,4,6),feitas:0},
+      {id:5,nome:'Hilux Prata',serv:'Lateral direita e pintura',origem:'Particular',socio:'Sócio 2',valor:3900,entrega:dia(6),fases:f(0,1,2,3,4,5,6),feitas:2}
+    ],
+    receb: [
+      {nome:'Corolla Branco',socio:'Sócio 1',forma:'Crédito',valor:2100},
+      {nome:'Kwid Vermelho',socio:'Sócio 2',forma:'Pix',valor:780}
+    ],
+    contas: [
+      {nome:'Tinta e verniz',venc:dia(2),valor:940,paga:false},
+      {nome:'Energia',venc:dia(4),valor:610,paga:false},
+      {nome:'Aluguel do galpão',venc:dia(9),valor:2500,paga:false}
+    ],
+    folha: [
+      {nome:'Marcos',salario:2400,vale:300,parcelas:3},
+      {nome:'Paulo',salario:2600,vale:0,parcelas:0},
+      {nome:'Rafa',salario:1800,vale:200,parcelas:2},
+      {nome:'Tiago',salario:2800,vale:0,parcelas:0}
+    ]
+  };
+}
+const taxa = r => cent(r.valor*TAXAS[r.forma]/100);
+const soma = (l,f) => cent(l.reduce((t,x)=>t+f(x),0));
+const saldo = () => cent(E.saldo0 + soma(E.receb,r=>r.valor-taxa(r)) - soma(E.contas.filter(c=>c.paga),c=>c.valor));
+const naEntrega = c => c.feitas >= c.fases.length-1;
+const atrasados = () => E.carros.filter(c=>c.entrega<dia(0));
+function prazo(c){
+  const n = Math.round((new Date(c.entrega+'T12:00')-new Date(dia(0)+'T12:00'))/864e5);
+  if(n<0) return ['atrasado',`ATRASADO ${-n} dia${n===-1?'':'s'} (era ${br(c.entrega)})`];
+  if(n===0) return ['hoje','Entrega HOJE'];
+  if(n===1) return ['amanha',`Entrega amanhã (${br(c.entrega)})`];
+  return ['normal','Entrega '+br(c.entrega)];
+}
+const topo = t => `<div class="topo"><button data-ir="inicio">‹ Início</button><h1 tabindex="-1">${t}</h1></div>`;
+const opcoes = l => l.map(x=>`<option>${x}</option>`).join('');
+const icone = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function cartao(c, acao){
+  const [cl,tx] = prazo(c);
+  return `<article class="card"><div class="linha"><h2>${esc(c.nome)}</h2><span class="fraco">${c.feitas}/${c.fases.length} etapas</span></div>
+  <p class="prazo ${cl}">${tx}</p><p class="serv">${esc(c.serv)}</p>
+  <div class="chips">${c.fases.map((f,i)=>`<span class="chip ${i<c.feitas?'feita':i===c.feitas?'agora':''}">${i<c.feitas?'✓ ':i===c.feitas?'▶ ':''}${f}${i===c.feitas?' · '+EQUIPE[f]:''}</span>`).join('')}</div>
+  <div class="linha"><span class="fraco">${c.origem} · ${c.socio}</span><b class="num">${rs(c.valor)}</b></div>${acao||''}</article>`;
+}
+
+const TELAS = {
+  inicio(){
+    const at=atrasados().length, ab=E.contas.filter(c=>!c.paga), fr=E.carros.filter(c=>c.origem==='Locadora').length;
+    const m=(ir,d,t,s,al)=>`<button data-ir="${ir}">${icone(d)}<span>${t}</span><small class="${al?'alerta':''}">${s}</small></button>`;
+    return `<div class="topo"><div><p class="fraco">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p><h1 tabindex="-1">${esc(OFICINA)}</h1></div></div>
+    <div class="card saldo"><span class="fraco">Saldo da conta</span><b>${rs(saldo())}</b></div>
+    <div class="menu">
+    ${m('producao','M4 20V9l5 3V9l5 3V4h6v16z','Produção',E.carros.length+' carros na oficina')}
+    ${m('agenda','M4 5h16v15H4zM4 10h16M8 3v4M16 3v4','Agenda',at?at+' atrasado(s)':'Tudo no prazo',at)}
+    ${m('pagar','M3 6h18v12H3zM3 10h18','A pagar',ab.length?ab.length+' contas · '+rs(soma(ab,c=>c.valor)):'Nada em aberto')}
+    ${m('folha','M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6','Folha e vales','Quinzena calculada')}
+    ${m('frota','M4 16V11l2-5h12l2 5v5zM7 16v2M17 16v2M4 11h16','Frotistas',fr+' da locadora')}
+    ${m('fechamento','M5 20V11M12 20V4M19 20v-6','Fechamento','Por sócio, com taxas')}
+    </div><button class="azul largo" data-ir="checkin">+ Check-in de carro</button>
+    <button class="largo" data-acao="reiniciar">Reiniciar demonstração</button>`;
+  },
+  producao(){
+    return topo('Produção')+(E.carros.map(c=>cartao(c,naEntrega(c)
+      ? `<form data-form="entregar" data-id="${c.id}"><div class="dois" style="margin-top:12px"><label>Forma de pagamento<select name="forma">${opcoes(Object.keys(TAXAS))}</select></label><label>&nbsp;<button class="ok" style="width:100%;margin-top:4px">Receber e entregar</button></label></div></form>`
+      : `<button class="ok largo" data-acao="concluir" data-id="${c.id}">Concluir ${c.fases[c.feitas]}</button>`)).join('')||'<p>Nenhum carro na oficina.</p>');
+  },
+  agenda(){
+    const g=(t,l)=>l.length?`<h3>${t} (${l.length})</h3>${l.map(c=>cartao(c)).join('')}`:'';
+    const o=[...E.carros].sort((a,b)=>a.entrega.localeCompare(b.entrega)), h=dia(0);
+    return topo('Agenda de entregas')+g('Atrasados',o.filter(c=>c.entrega<h))+g('Hoje',o.filter(c=>c.entrega===h))+g('Próximos dias',o.filter(c=>c.entrega>h));
+  },
+  pagar(){
+    return topo('Contas a pagar')+E.contas.map((c,i)=>`<div class="card linha"><div><b>${c.nome}</b><p class="fraco">Vence ${br(c.venc)}</p></div><div style="text-align:right"><b class="num">${rs(c.valor)}</b><br>${c.paga?'<span class="pronto">✓ Paga</span>':`<button class="ok" data-acao="pagar" data-id="${i}" aria-label="Pagar ${c.nome}">Pagar</button>`}</div></div>`).join('');
+  },
+  folha(){
+    const liq=f=>f.salario/2-f.vale;
+    return topo('Folha da quinzena')+'<p class="fraco" style="margin-bottom:12px">Pagamento nos dias 15 e 30. O vale parcelado já sai descontado.</p>'+E.folha.map(f=>`<div class="card"><h2>${f.nome}</h2><div class="linha"><span>Meia folha</span><span class="num">${rs(f.salario/2)}</span></div>${f.vale?`<div class="linha"><span>Vale (faltam ${f.parcelas} parcelas)</span><span class="num atrasado">− ${rs(f.vale)}</span></div>`:''}<div class="linha total"><span>A receber</span><span class="num">${rs(liq(f))}</span></div></div>`).join('')+`<div class="card linha"><b>Total da quinzena</b><b class="num">${rs(soma(E.folha,liq))}</b></div>`;
+  },
+  frota(){
+    const l=E.carros.filter(c=>c.origem==='Locadora');
+    return topo('Frotistas')+`<div class="card linha"><b>Locadora · ${l.length} carro(s)</b><b class="num">${rs(soma(l,c=>c.valor))}</b></div>`+l.map(c=>cartao(c)).join('');
+  },
+  fechamento(){
+    const b=['Sócio 1','Sócio 2'].map(s=>{const l=E.receb.filter(r=>r.socio===s),br_=soma(l,r=>r.valor),t=soma(l,taxa);return `<div class="card"><h2>${s}</h2><div class="linha"><span>Recebido</span><span class="num">${rs(br_)}</span></div><div class="linha"><span>Taxas da maquininha</span><span class="num atrasado">− ${rs(t)}</span></div><div class="linha total"><span>Líquido</span><span class="num">${rs(cent(br_-t))}</span></div></div>`}).join('');
+    return topo('Fechamento')+b+`<h3>Recebimentos</h3><div class="card">${E.receb.map(r=>`<div class="linha"><span>${esc(r.nome)}<br><span class="fraco">${r.forma} · taxa ${rs(taxa(r))}</span></span><b class="num">${rs(r.valor)}</b></div>`).join('')}</div><h3>Relatório pronto para o WhatsApp</h3><pre id="rel">${esc(relatorio())}</pre><button class="ok largo" data-acao="copiar">Copiar relatório</button>`;
+  },
+  checkin(){
+    return topo('Check-in de carro')+`<form data-form="checkin"><label>Veículo<input name="nome" required maxlength="40" placeholder="Ex.: Civic Cinza"></label><label>O que tem que ser feito<textarea name="serv" rows="3" required maxlength="160"></textarea></label>
+    <div class="dois"><label>Valor (R$)<input name="valor" type="number" min="1" step="0.01" required inputmode="decimal"></label><label>Previsão de entrega<input name="entrega" type="date" required min="${dia(0)}" value="${dia(5)}"></label><label>Origem<select name="origem">${opcoes(['Particular','Locadora'])}</select></label><label>Responsável<select name="socio">${opcoes(['Sócio 1','Sócio 2'])}</select></label></div>
+    <fieldset><legend>Por onde o carro vai passar?</legend><div class="dois">${FASES.slice(0,-1).map(f=>`<label><input type="checkbox" name="fases" value="${f}" checked>${f}</label>`).join('')}</div></fieldset><button class="azul largo">Registrar entrada</button></form>`;
+  }
+};
+function relatorio(){
+  const t=soma(E.receb,taxa),b=soma(E.receb,r=>r.valor);
+  return `${OFICINA} · ${br(dia(0))}\nCarros na oficina: ${E.carros.length}\nAtrasados: ${atrasados().map(c=>c.nome).join(', ')||'nenhum'}\nRecebido: ${rs(b)}\nTaxas da maquininha: ${rs(t)}\nLíquido: ${rs(cent(b-t))}\nContas em aberto: ${rs(soma(E.contas.filter(c=>!c.paga),c=>c.valor))}\nSaldo: ${rs(saldo())}`;
+}
+const app=document.getElementById('app'), st=document.getElementById('status'); let relogio;
+function avisar(t){ st.textContent=t; clearTimeout(relogio); relogio=setTimeout(()=>st.textContent='',2600); }
+function ir(t, foco=true){ tela=t; app.innerHTML=TELAS[t](); if(foco){ scrollTo(0,0); app.querySelector('h1').focus({preventScroll:true}); } }
+app.addEventListener('click', async e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.ir) return ir(b.dataset.ir);
+  const a=b.dataset.acao, id=+b.dataset.id;
+  if(a==='concluir'){ const c=E.carros.find(x=>x.id===id), f=c.fases[c.feitas]; c.feitas++; ir(tela,false); avisar(`${c.nome}: ${f} concluída`); }
+  if(a==='pagar'){ E.contas[id].paga=true; ir(tela,false); avisar('Conta paga. Saldo: '+rs(saldo())); }
+  if(a==='reiniciar'){ E=inicial(); ir('inicio'); avisar('Demonstração reiniciada'); }
+  if(a==='copiar'){ try{ await navigator.clipboard.writeText(relatorio()); avisar('Relatório copiado'); }catch{ getSelection().selectAllChildren(document.getElementById('rel')); avisar('Texto selecionado: copie manualmente'); } }
+});
+app.addEventListener('submit', e=>{
+  e.preventDefault(); const f=e.target, d=new FormData(f);
+  if(f.dataset.form==='entregar'){
+    const c=E.carros.find(x=>x.id===+f.dataset.id); E.receb.push({nome:c.nome,socio:c.socio,forma:d.get('forma'),valor:c.valor});
+    E.carros=E.carros.filter(x=>x!==c); ir(tela,false); avisar(`${c.nome} entregue. Saldo: ${rs(saldo())}`);
+  } else {
+    E.carros.push({id:Date.now(),nome:d.get('nome').trim(),serv:d.get('serv').trim(),valor:+d.get('valor'),entrega:d.get('entrega'),origem:d.get('origem'),socio:d.get('socio'),fases:[...d.getAll('fases'),'Entrega'],feitas:0});
+    ir('producao'); avisar('Entrada registrada');
+  }
+});
+E=inicial(); ir('inicio',false);
+</script>
+</body>
+</html>
