@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f172a">
 <title>App da oficina (demonstração)</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Veja o app da sua oficina funcionando">
+<meta property="og:description" content="Carros, prazos e fechamento por sócio no celular. Demonstração com dados fictícios: pode mexer à vontade.">
+<meta property="og:image" content="https://eugustavo61-spec.github.io/portfolio-gustavo/img/og-oficina.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <style>
 :root{--fundo:#0f172a;--card:#1e293b;--linha:#3b4a61;--txt:#e8eef7;--fraco:#a3b1c6;--azul:#2563eb;--azul-c:#93c5fd;--verde:#22c55e;--verde-c:#86efac;--verm:#fca5a5;--amar:#fcd34d}
 *{box-sizing:border-box;margin:0}
@@ -54,8 +61,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#064e3b;
 <script>
 // Para personalizar: demo-oficina.html?oficina=Nome%20da%20Oficina
 const OFICINA = (new URLSearchParams(location.search).get('oficina') || 'Oficina Modelo').slice(0, 50);
-const FASES = ['Desmontagem','Funilaria','Preparação','Pintura','Montagem','Polimento','Entrega'];
-const EQUIPE = {Desmontagem:'Marcos',Funilaria:'Paulo','Preparação':'Rafa',Pintura:'Tiago',Montagem:'Marcos',Polimento:'Rafa',Entrega:'Sócio 1'};
+const FASES = ['Desmontagem','Lanternagem','Preparação','Pintura','Montagem','Polimento','Entrega'];
+const EQUIPE = {Desmontagem:'Marcos',Lanternagem:'Paulo','Preparação':'Rafa',Pintura:'Tiago',Montagem:'Marcos',Polimento:'Rafa',Entrega:'Sócio 1'};
 const TAXAS = {Pix:0,Dinheiro:0,'Débito':1.5,'Crédito':3.5}; // percentuais de exemplo
 const p2 = n => String(n).padStart(2,'0');
 const iso = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
